@@ -6,7 +6,9 @@
  */
 
 (function () {
-  const API_BASE = 'http://localhost:5000/api';
+  const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port === '3000'
+    ? 'http://localhost:5000/api'
+    : '/api';
 
   // Configurable handles with local storage persistence
   let handles = {
@@ -258,12 +260,36 @@
 
 
 
+  function generateMockContributions() {
+    const today = new Date();
+    const contributions = [];
+    for (let i = 365; i >= 0; i--) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const dateStr = d.toISOString().split('T')[0];
+      const count = Math.random() > 0.85 ? Math.floor(Math.random() * 4) + 1 : 0;
+      let level = 0;
+      if (count > 0) {
+        if (count >= 4) level = 4;
+        else if (count >= 3) level = 3;
+        else if (count >= 2) level = 2;
+        else level = 1;
+      }
+      contributions.push({ date: dateStr, count, level });
+    }
+    return contributions;
+  }
+
   function renderFallback() {
+    const mockContributions = generateMockContributions();
+
     renderGitHub({
       username: handles.github || 'DAX1208',
       publicRepos: 16,
       followers: 1,
       following: 1,
+      totalContributions: 142,
+      contributions: mockContributions,
       featuredRepos: null
     });
 
@@ -273,7 +299,8 @@
       easySolved: 22,
       mediumSolved: 15,
       hardSolved: 3,
-      ranking: 3184822
+      ranking: 3184822,
+      contributions: mockContributions
     });
   }
 
