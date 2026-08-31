@@ -449,6 +449,7 @@ body.step-open { overflow: hidden; }
 /* ===================== STARTSEITE / HERO ===================== */
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -566,7 +567,7 @@ body.reduced .hero__sub { opacity: 1; }
 }
 
 /* ---- shared pinned stage (all acts) ---- */
-.akt__pin { height: 100svh; overflow: hidden; }
+.akt__pin { height: 100vh; height: 100svh; overflow: hidden; }
 .stage {
   position: relative; height: 100%; width: 100%;
   display: grid; place-items: center;
@@ -665,11 +666,11 @@ body.reduced .hero__sub { opacity: 1; }
 .akt1__pin .chatmsg   { z-index: 5; pointer-events: none; }
 /* Nachricht oben, Editor darunter — so fliegen die Buchstaben sichtbar
    von der Nachricht hinunter in den Code */
-.akt1__pin .chatmsg   { align-self: start; margin-top: calc(var(--nav-top) + var(--nav-h) + 4svh); }
+.akt1__pin .chatmsg   { align-self: start; margin-top: calc(var(--nav-top) + var(--nav-h) + 4vh); margin-top: calc(var(--nav-top) + var(--nav-h) + 4svh); }
 /* pointer-events none auch hier: der Editor ist reine Kulisse, und sein
    scrollbarer __body fing sonst Touch-Wischer ab (Seite scrollte nicht
    weiter, sobald der Finger über dem Editor lag — auch unsichtbar) */
-.akt1__pin .editor    { z-index: 2; align-self: end; margin-bottom: 5svh; pointer-events: none; }
+.akt1__pin .editor    { z-index: 2; align-self: end; margin-bottom: 5vh; margin-bottom: 5svh; pointer-events: none; }
 .akt1__pin .browser-wrap { z-index: 3; }
 .akt1__pin .browser   { pointer-events: none; }
 /* Desktop: die Wrapper reichen die Bühnenbreite nur durch (der innere
@@ -1084,6 +1085,7 @@ body.reduced .hero__sub { opacity: 1; }
 
 /* ===================== RUHIGE ZONE ===================== */
 .breath {
+  min-height: 92vh;
   min-height: 92svh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(40px, 8vh, 90px);
@@ -1111,7 +1113,7 @@ body.reduced .hero__sub { opacity: 1; }
 
 /* ===================== Responsive ===================== */
 @media (max-width: 720px) {
-  .editor__body { max-height: 56svh; }
+  .editor__body { max-height: 56vh; max-height: 56svh; }
   .akt__index { display: none; }
   .chatmsg__who em { display: none; }
   /* Produkt-Shot-Geometrie ist jetzt GLOBAL (siehe .browser-wrap oben) —
@@ -1211,7 +1213,7 @@ kbd {
 .tf {
   position: relative;
   display: flex; gap: clamp(14px, 2.4vw, 28px); align-items: center;
-  width: 100%; height: min(46svh, 400px);
+  width: 100%; height: 400px; height: min(46vh, 400px); height: min(46svh, 400px);
 }
 /* Der Canvas liegt über dem GESAMTEN .tf (auch den Karten):
    Attention-Bögen, FFN-Block, Puls-Pfade und der autoregressive Loop */
@@ -1312,6 +1314,8 @@ kbd {
      sind für den Kartenblock + Abstände reserviert. */
   .tf__net {
     width: 100%; flex: none;
+    height: 320px;
+    height: calc(100vh - var(--nav-top) - var(--nav-h) - 288px);
     height: calc(100svh - var(--nav-top) - var(--nav-h) - 288px);
     min-height: 230px; max-height: 470px;
   }
@@ -1342,7 +1346,7 @@ kbd {
    Oberfläche · Logik · Daten · Schnittstellen. Beschriftungen hängen
    als flache Callouts mit Maßlinien daneben; ein Terrakotta-Puls
    läuft einmal durch alle Schichten. */
-.xp { position: relative; width: min(680px, 92vw); height: min(58svh, 470px); opacity: 0; /* JS */ }
+.xp { position: relative; width: min(680px, 92vw); height: 470px; height: min(58vh, 470px); height: min(58svh, 470px); opacity: 0; /* JS */ }
 .xp__stack { position: absolute; inset: 0; perspective: 1200px; }
 .xp__plate {
   position: absolute; left: 50%; top: 50%;
@@ -1432,7 +1436,7 @@ kbd {
   color: var(--fg);
 }
 @media (max-width: 720px) {
-  .xp { height: min(62svh, 470px); }
+  .xp { height: 470px; height: min(62vh, 470px); height: min(62svh, 470px); }
   .xp__plate, .xp__pulse { left: 50%; }
   .xp__plate { width: min(340px, 84vw); }
   /* Labels als Chip-Tags am Plattenrand (dieselbe Vokabel wie die
@@ -1458,8 +1462,9 @@ kbd {
    das ganze Gerät (Mobile: .82px). */
 .app {
   position: relative;
-  width: min(760px, 94vw); height: min(70svh, 660px);
+  width: min(760px, 94vw); height: 600px; height: min(70vh, 660px); height: min(70svh, 660px);
   display: grid; place-items: center; perspective: 1100px;
+  -webkit-perspective: 1100px;
   /* hebt das Gerät leicht über die Bühnen-Mitte, damit der Schatten
      unten nicht an der Pin-Kante (overflow hidden) abgeschnitten wird */
   padding-bottom: 34px;
@@ -1891,7 +1896,7 @@ kbd {
 /* ---------------- SO LÄUFT'S — Sticky-Stacking-Panels ---------------- */
 .stack { position: relative; }
 .stack__panel {
-  position: sticky; top: 0; min-height: 100svh;
+  position: sticky; top: 0; min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center; justify-content: center;
   padding: 12vh 6vw; overflow: hidden;
 }
@@ -1931,6 +1936,7 @@ kbd {
 @media (max-width: 768px) {
   .stack__panel {
     padding: 8vh 5vw;
+    min-height: 85vh;
     min-height: 85svh;
   }
 }
@@ -2178,6 +2184,7 @@ body.reduced .ref-card { opacity: 1; }
 }
 
 .techstack__pin {
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
   display: flex;
@@ -2195,6 +2202,7 @@ body.reduced .ref-card { opacity: 1; }
 .techstack__stage > .techstack__board {
   max-width: 1140px;
   width: 100%;
+  max-height: 90vh;
   max-height: 90svh;
   overflow-y: auto;
   scrollbar-width: none;
@@ -2373,6 +2381,7 @@ body.reduced .ref-card { opacity: 1; }
     padding: 0 16px;
   }
   .techstack__stage > .techstack__board {
+    max-height: 92vh;
     max-height: 92svh;
   }
   /* Akt 1 Chat & Code on mobile */

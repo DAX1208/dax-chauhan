@@ -20,6 +20,7 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* small helpers ------------------------------------------------ */
   const $  = (s, c = document) => {

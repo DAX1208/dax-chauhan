@@ -200,6 +200,10 @@
 
     if (reduced) {
       // statisches Datenblatt: Handy frontal, App + Push sichtbar, Callouts an
+      gsap.set(phone, { opacity: 1, y: 0, rotationY: 0, scale: 1 });
+      gsap.set($$('.papp > *', section), { opacity: 1, y: 0 });
+      gsap.set(push, { yPercent: 0, opacity: 1 });
+      gsap.set(cos, { opacity: 0.9, x: 0 });
       return;
     }
 

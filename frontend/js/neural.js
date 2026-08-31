@@ -216,14 +216,16 @@
     };
 
     function measure() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      TW = tf.clientWidth; TH = tf.clientHeight;
+      const isMobile = window.innerWidth <= 768 || ('ontouchstart' in window);
+      DPR = isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
+      TW = tf.clientWidth || window.innerWidth;
+      TH = tf.clientHeight || (isMobile ? 300 : 400);
       canvas.width = Math.round(TW * DPR);
       canvas.height = Math.round(TH * DPR);
       const trc = tf.getBoundingClientRect();
       const nrc = net.getBoundingClientRect();
       NO = { x: nrc.left - trc.left, y: nrc.top - trc.top };
-      NW = nrc.width; NH = nrc.height;
+      NW = nrc.width || TW; NH = nrc.height || TH;
 
       // Kompakt (mobil): die Blase liegt als Overlay ÜBER dem Netz —
       // die Chips landen erst UNTER ihr (sichtbarer Wortflug), rücken
@@ -370,7 +372,8 @@
     }
     function glowDot(p, r, col, blur) {
       ctx.fillStyle = col;
-      ctx.shadowColor = col; ctx.shadowBlur = blur == null ? 6 : blur;
+      const isMobile = window.innerWidth <= 768 || ('ontouchstart' in window);
+      ctx.shadowColor = col; ctx.shadowBlur = isMobile ? 0 : (blur == null ? 6 : blur);
       ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
     }
@@ -508,7 +511,10 @@
           const col = HEADS[Math.min(2, n.l)];
           ctx.globalAlpha = (0.14 + 0.86 * act * shimmer(n.ph)) * A;
           ctx.fillStyle = col;
-          if (act > 0.35) { ctx.shadowColor = col; ctx.shadowBlur = 5 * act; }
+          if (act > 0.35) {
+            ctx.shadowColor = col;
+            ctx.shadowBlur = (window.innerWidth <= 768 || ('ontouchstart' in window)) ? 0 : (5 * act);
+          }
           ctx.beginPath(); ctx.arc(np.x, np.y, 3.5, 0, Math.PI * 2); ctx.fill();
           ctx.shadowBlur = 0;
           ctx.globalAlpha = 1;
@@ -592,6 +598,8 @@
     gsap.set(metas, { opacity: 0, y: 5 });
     fns.forEach((f) => { f.textContent = ''; });
     ScrollTrigger.addEventListener('refreshInit', measure);
+    ScrollTrigger.addEventListener('refresh', measure);
+    window.addEventListener('resize', measure, { passive: true });
     measure();
 
     /* rAF-Loop nur solange der Akt aktiv ist. Wichtig: NICHT über einen
