@@ -6,9 +6,12 @@
  */
 
 (function () {
-  const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port === '3000'
-    ? 'http://localhost:5000/api'
-    : '/api';
+  const API_BASE = (
+    window.location.protocol === 'file:' ||
+    window.location.hostname === '' ||
+    window.location.port === '3000' ||
+    window.location.port === '3001'
+  ) ? 'http://localhost:5000/api' : '/api';
 
   // Configurable handles with local storage persistence
   let handles = {
@@ -38,7 +41,7 @@
       const json = await res.json();
       renderAll(json.data);
     } catch (err) {
-      console.warn('[LiveStats] Backend offline or fetch error, showing cached/preview metrics:', err);
+      console.error('[LiveStats] Backend offline or fetch error, showing cached/preview metrics. Error details:', err);
       renderFallback();
     }
   }
