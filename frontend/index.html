@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<!-- saved from url=(0024)https://justus-john.com/ -->
+<html lang="en" class="js lenis" data-hero-booted="1">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <!-- KEIN viewport-fit=cover: damit rendert iOS die Seite nicht unter die
+       Statusleiste — die färbte sich sonst am orangen Scroll-Fortschritts-
+       balken (ganz oben in der Seite) ein. Safe-Area-Werte nutzt nichts. -->
+  <title>Dax Chauhan · Full-Stack Developer &amp; AI Solutions</title>
+  <meta name="description"
+    content="Dax Chauhan builds high-performance web platforms, intelligent AI automations, and resilient software. Based in Nadiad, Gujarat, India.">
+
+  <link rel="icon" type="image/png" href="./assets/favicon-round.png">
+  <meta name="theme-color" content="#f8fafc">
+
+  <!-- Social-Vorschau (Open Graph + Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dax Chauhan">
+  <meta property="og:title" content="Dax Chauhan · Full-Stack Developer &amp; AI Solutions">
+  <meta property="og:description"
+    content="Dax Chauhan translates complex ideas into robust software, scalable web platforms, and AI workflows. Based in Nadiad, Gujarat, India.">
+  <meta property="og:url" content="https://github.com/DAX1208">
+  <meta property="og:image" content="./assets/og-de.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dax Chauhan: Full-Stack Developer &amp; AI Solutions Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dax Chauhan · Full-Stack Developer &amp; AI Solutions">
+  <meta name="twitter:description"
+    content="Dax Chauhan translates complex ideas into robust software and AI workflows.">
+
+  <!-- Muss VOR dem Body-Parsing laufen: der Browser stellt die alte
+       Scroll-Position sonst schon während des Ladens wieder her — zu einem
+       Zeitpunkt, an dem die Pin-Abschnitte noch fehlen. Reload = immer oben. -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    // Nav + Hero bis zum Boot verstecken (CSS-Regel html.preboot …), sonst
+    // blitzt die statische Seite auf, bevor die Intro-Animation sie neu
+    // aufbaut („doppeltes Laden"). boot() in main.js nimmt die Klasse
+    // wieder runter; der Timeout ist nur das Netz, falls JS nicht lädt.
+    document.documentElement.classList.add('preboot');
+    setTimeout(function () { document.documentElement.classList.remove('preboot'); }, 3000);
+    // Local single-language portfolio setup
+  </script>
+
+  <!-- Fonts: Plain (serif) · Body (sans) · Code (mono) — lokal gehostet
+       (DSGVO: keine Anfragen an Google-Server). Fallbacks im CSS.
+       Preloads: nur die 7 Above-the-fold-Schnitte (latin) — boot() wartet
+       auf fonts.ready, jede früher entdeckte Datei verkürzt den Start. -->
+  <link rel="preload" href="./assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="./assets/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2"
+    crossorigin="">
+  <link rel="preload" href="./assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="./assets/fonts/inter-500-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="./assets/fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-400-italic-latin.woff2" as="font" type="font/woff2"
+    crossorigin="">
+  <link rel="stylesheet" href="./css/fonts.css">
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/live-stats.css">
+</head>
+
+<body class="">
+  <!-- Cinematic overlays -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span style="width: 0%;"></span></div>
+
+  <!-- „Weiterscrollen"-Hinweis: leuchtet NUR kurz auf, wenn man aus dem Menü
+       eine Leistung anspringt (Landung beim Titel), damit man weiß, dass es
+       weitergeht. Beim normalen Scrollen unsichtbar. -->
+  <div class="scrollhint" id="scrollhint" aria-hidden="true">
+    <span class="scrollhint__label">Scroll down</span>
+    <span class="scrollhint__line"></span>
+  </div>
+
+  <!-- Sprachbanner: erscheint nur für englischsprachige Browser ohne
+       gemerkte Wahl (buildLangbar in main.js) — ersetzt die frühere
+       Auto-Umleitung, die Google/Bing als Duplikat-Signal lasen -->
+  <div class="langbar" id="langbar" hidden="">
+    <span class="langbar__txt" lang="en">This site is available in English.</span>
+    <a class="langbar__go" id="langbarGo" lang="en" href="#" hreflang="en">Switch →</a>
+    <button class="langbar__close" id="langbarClose" type="button" aria-label="Dismiss">×</button>
+  </div>
+
+  <!-- Zündschnur „Der nächste Schritt": hängt dezent am rechten Rand,
+       sobald das Finale im Bild ist. Ziehen zündet den Funken, der die
+       Story als Overlay öffnet (buildFuse in acts.js). Text liegt im
+       HTML — Suchmaschinen lesen ihn unabhängig vom Overlay. -->
+  <div class="fuse is-on" id="fuse">
+    <button class="fuse__pull" id="fusePull" type="button" aria-haspopup="dialog" aria-controls="stepOverlay"
+      aria-label="The next step – opening the story">
+      <span class="fuse__cord" aria-hidden="true"><span class="fuse__spark"></span></span>
+      <span class="fuse__weight" aria-hidden="true"></span>
+      <span class="fuse__label" aria-hidden="true">The next step</span>
+    </button>
+  </div>
+  <div class="step" id="stepOverlay" data-lenis-prevent="" role="dialog" aria-modal="true" aria-label="The next step"
+    hidden="">
+    <button class="step__close" id="stepClose" type="button" aria-label="Close">×</button>
+    <div class="step__inner">
+      <span class="step__pre">The next step</span>
+      <h2 class="step__h">The lead begins with a spark.</h2>
+      <p>Every company is feeling it right now: Without AI, things are getting tight. The competition is automating,
+        customers expect more, and between day-to-day business and the future, the question is growing of how to keep
+        up.</p>
+      <p>What follows is something I know all too well: The foundation is missing, the offers sound like major
+        investments, and nobody tells you what will actually deliver. So you wait. But waiting is the only thing that's
+        guaranteed to cost something.</p>
+      <p>This is precisely where my work begins. Applied artificial intelligence is my field. It doesn't start with a
+        requirements specification or a finished plan, but rather with the search for the initial spark: the point where
+        technological innovation makes the biggest difference in your company.</p>
+      <p>You don't need to bring the idea with you. We'll find it together. From there, step by step, the perfect
+        solution will emerge, from the initial concept to the finished application, individually tailored and perfectly
+        suited to your company.</p>
+      <p>Ultimately, what you get isn't just new tools, but better processes: processes that save time, knowledge that
+        remains available, and digital solutions that grow with your business.</p>
+      <p class="step__cta">The first spark costs nothing.<button type="button" id="stepCta">Tell me what's on your mind
+          →</button></p>
+    </div>
+  </div>
+
+  <!-- Navigation — frei schwebend auf dem Dunkel: Wortmarke links,
+       [menü] rechts. Das Vollbild-Menü (Dateibaum) ist die Navigation;
+       in der Mitte zeigt ein Kommentar den aktuellen Abschnitt. -->
+  <header class="mainnav is-ondark" id="mainnav" aria-label="Main navigation">
+    <div class="mainnav__inner">
+      <a class="brand" href="#hero" aria-label="Dax Chauhan – to the beginning">
+        <span class="brand__text">Dax Chauhan</span>
+      </a>
+
+      <span class="mainnav__crumb has" id="navcrumb" aria-hidden="true">Portfolio</span>
+
+      <div class="mainnav__right">
+        <a class="mainnav__cta mainnav__resume-btn" href="resume.html" target="_blank"
+          style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);padding:6px 14px;border-radius:8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;">Resume
+          ↗</a>
+        <button class="mainnav__menu" id="navToggle" type="button" aria-expanded="false"
+          aria-controls="navMenu">menu</button>
+        <a class="mainnav__cta mainnav__contact-btn" href="#kontakt">Contact <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Vollbild-Menü — die Seitenhierarchie als Dateibaum -->
+  <div class="navmenu" id="navMenu" aria-label="menu">
+    <nav class="navmenu__tree" aria-label="pages">
+      <span class="navmenu__dir">Navigation</span>
+      <a class="navmenu__child" href="#akt4"><span class="navmenu__ln" aria-hidden="true">01</span>Software
+        solutions</a>
+      <a class="navmenu__child" href="#akt3"><span class="navmenu__ln" aria-hidden="true">02</span>AI solutions</a>
+      <a class="navmenu__child" href="#techstack"><span class="navmenu__ln" aria-hidden="true">03</span>Tech Stack</a>
+      <a class="navmenu__child" href="#akt5"><span class="navmenu__ln" aria-hidden="true">04</span>App &amp; Web
+        Development</a>
+      <a class="navmenu__item" href="#spiel">AI Quick, Draw! Game</a>
+      <a class="navmenu__item" href="#stats">Live Coding Stats</a>
+      <a class="navmenu__item" href="resume.html" target="_blank">📄 Resume / CV ↗</a>
+      <a class="navmenu__cta" href="#kontakt">Get in touch <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+
+  <main>
+    <div class="journey">
+
+      <!-- ============================================================= -->
+      <!-- STARTSEITE / HERO                                              -->
+      <!-- ============================================================= -->
+      <section id="hero" class="hero" aria-label="Homepage">
+        <div class="hero__inner">
+          <h1 class="hero__plain js-split" style="opacity: 1;">Hey, I am Dax Chauhan</h1>
+
+          <!-- Klartext-Unterzeile: macht den Claim geschäftlich greifbar,
+             blendet nach dem Tippen zusammen mit dem Scrollcue ein -->
+          <p class="hero__sub" style="opacity: 1;">Full-Stack Developer &amp; AI Solutions Engineer from Nadiad,
+            Gujarat, India. Building scalable web platforms, intelligent automations, and resilient software.</p>
+        </div>
+
+        <button class="scrollcue" type="button" style="opacity: 1;">
+          <span class="scrollcue__glyph">Scroll</span>
+          <span class="scrollcue__line" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- AKT 4 — SOFTWARE-LÖSUNGEN (Explosionszeichnung)                -->
+      <!-- ============================================================= -->
+      <section id="akt4" class="akt" aria-label="Software solutions">
+        <div class="akt__pin akt4__pin">
+          <div class="stage">
+            <div class="stichwort" aria-hidden="true">
+              <span class="stichwort__big">Software that fits perfectly.</span>
+            </div>
+
+            <!-- Die Anatomie von Software: eine App, in ihre Schichten
+               auseinandergezogen wie eine technische Explosionszeichnung -->
+            <div class="xp" aria-hidden="true">
+              <div class="xp__stack">
+                <div class="xp__plate xp__plate--ui">
+                  <div class="xp__ui is-first" style="opacity: 0;">
+                    <span class="xp__btn"></span>
+                    <span class="xp__row" style="--w:100%"></span>
+                    <span class="xp__row" style="--w:78%"></span>
+                    <span class="xp__row" style="--w:56%"></span>
+                  </div>
+                  <div class="xp__ui xp__ui--plan" style="opacity: 0;">
+                    <div class="xp__cal">
+                      <i></i><i class="on"></i><i></i><i class="on2"></i><i></i>
+                    </div>
+                    <span class="xp__row" style="--w:64%"></span>
+                  </div>
+                  <div class="xp__ui xp__ui--portal" style="opacity: 0;">
+                    <div class="xp__me"><i></i><span></span></div>
+                    <span class="xp__row" style="--w:88%"></span>
+                    <span class="xp__row" style="--w:52%"></span>
+                  </div>
+                  <!-- Offener Slot: der Rohbau — gleiche Formen wie das
+                     neutrale UI, aber noch unbebaut (gestrichelt) -->
+                  <div class="xp__ui xp__ui--open" style="opacity: 1;">
+                    <span class="xp__btn xp__btn--ghost"></span>
+                    <span class="xp__row xp__row--ghost" style="--w:100%"></span>
+                    <span class="xp__row xp__row--ghost" style="--w:78%"></span>
+                    <span class="xp__row xp__row--ghost" style="--w:56%"></span>
+                  </div>
+                </div>
+                <div class="xp__plate xp__plate--logic">
+                  <div class="xp__lg">
+                    <span class="js-rule" style="color: rgb(181, 71, 11);">If order is new <b>→ confirm</b></span>
+                    <span>If stock is &lt; 10 <b>→ reorder</b></span>
+                    <span>If payment is missing <b>→ Reminder</b></span>
+                  </div>
+                </div>
+                <div class="xp__plate xp__plate--data">
+                  <div class="xp__grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i
+                      class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i
+                      style="background-color: rgba(181, 71, 11, 0.5);"></i><i
+                      class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
+                      class="on"></i><i></i><i></i></div>
+                </div>
+                <div class="xp__plate xp__plate--if">
+                  <div class="xp__ifs">
+                    <span class="xp__if js-mail" style="color: rgb(181, 71, 11);"><i
+                        style="border-color: rgb(181, 71, 11);"></i>e-mail</span>
+                    <span class="xp__if"><i></i>Checkout</span>
+                    <span class="xp__if"><i></i>bank</span>
+                    <span class="xp__if"><i></i>Webshop</span>
+                  </div>
+                </div>
+                <span class="xp__pulse" aria-hidden="true"></span>
+              </div>
+
+              <span class="xp__co">surface</span>
+              <span class="xp__co">logic</span>
+              <span class="xp__co">Data</span>
+              <span class="xp__co">interfaces</span>
+
+              <div class="xp__caption" aria-hidden="true">
+                <span style="opacity: 0;">planning</span>
+                <span style="opacity: 0;">Customer portal</span>
+                <span class="xp__caption-your" style="opacity: 0;">Your project.</span>
+                <span class="xp__caption-final" style="opacity: 1;">One craft. A thousand applications.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- AKT 3 — KI (Autocomplete)                                      -->
+      <!-- ============================================================= -->
+      <section id="akt3" class="akt" aria-label="AI solutions">
+        <div class="akt__pin akt3__pin">
+          <div class="stage">
+            <div class="stichwort" aria-hidden="true">
+              <span class="stichwort__big">Systems that learn as they go.</span>
+            </div>
+
+            <div class="ai" aria-hidden="false">
+              <div class="ai__editor">
+                <div class="ai__line">
+                  <span class="ai__mark" aria-hidden="true">›</span>
+                  <span class="ai__prompt" style="filter: blur(2px); opacity: 0.15;"><span class="ai__typed">Was kann
+                      KI</span><span class="caret caret--ai" aria-hidden="true" style="display: none;"></span><span
+                      class="ai__ghost" style="color: rgb(181, 71, 11);"> für mein Unternehmen tun?</span></span>
+                </div>
+                <span class="ai__hint" aria-hidden="true" style="opacity: 0;"><kbd>Tab</kbd>take over</span>
+              </div>
+
+              <!-- Der Transformer: Tokens → Embedding → Attention → FFN → Generierung -->
+              <div class="tf">
+                <canvas class="tf__canvas" aria-hidden="true" width="1250" height="446"></canvas>
+                <div class="tf__net">
+                  <!-- Token-Chips, Embedding-Matrix, Vektoren & Phasen-Tags per JS -->
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.25;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.24;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.28;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.72;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.41;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.22;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.45;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.3;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.37;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.51;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.31;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.34;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.4;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.75;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.72;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.47;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.47;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.25;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.62;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.53;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.68;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.42;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.36;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.37;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.2;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.69;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.22;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.79;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.72;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.37;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.55;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.45;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.71;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.76;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.27;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.76;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.55;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.71;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.51;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.61;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.68;"></div>
+                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
+                  </div>
+                  <div class="tf__vec">
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.55;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.33;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.31;"></div>
+                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.31;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.5;"></div>
+                    <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.69;"></div>
+                  </div>
+                  <div class="tf__tag">tokens</div>
+                  <div class="tf__tag">embedding</div>
+                  <div class="tf__tag">self-attention</div>
+                  <div class="tf__tag">feed-forward</div>
+                  <div class="tf__tag">autoregressive</div>
+                  <div class="tf__layerchip">layer 12/12</div>
+                  <div class="tf__tok"><b>What</b><i>2861</i></div>
+                  <div class="tf__tok"><b>can</b><i>4177</i></div>
+                  <div class="tf__tok"><b>AI</b><i>751</i></div>
+                  <div class="tf__tok"><b>for</b><i>1867</i></div>
+                  <div class="tf__tok"><b>my</b><i>3092</i></div>
+                  <div class="tf__tok tf__tok--sub"><b>Under</b><i>8104</i></div>
+                  <div class="tf__tok tf__tok--sub"><b>take</b><i>8105</i></div>
+                  <div class="tf__tok"><b>do</b><i>1454</i></div>
+                  <div class="tf__tok"><b>?</b><i>63</i></div>
+                  <div class="tf__mat">
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.34;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.61;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.33;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.54;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.12;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.21;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.24;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.14;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.41;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.36;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.49;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.19;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.41;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.49;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.6;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.39;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.13;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.29;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.18;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.36;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.21;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.42;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.47;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.39;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.34;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.18;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.24;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.43;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.57;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.35;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.42;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.46;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.4;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.2;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.28;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.33;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.37;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.38;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.2;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.33;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.25;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.43;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.39;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.59;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.54;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.45;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.29;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.5;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.33;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.46;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.54;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.28;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.48;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.12;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.32;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.4;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.54;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.37;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.18;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.57;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.42;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.44;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.42;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.53;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.19;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.14;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.19;"></div>
+                    </div>
+                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.21;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.47;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.27;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.17;"></div>
+                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.25;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.46;"></div>
+                      <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.38;"></div>
+                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.21;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tf__out" aria-label="AI application areas">
+                  <div class="tf-card"
+                    style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
+                    <span class="tf-card__fn">Automatisierung</span><span class="tf-card__meta">Recurring tasks run
+                      automatically.</span>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Car <em>84%</em></span><span>Process
+                        <em>9%</em></span><span>Processes <em>4%</em></span></div>
+                  </div>
+                  <div class="tf-card"
+                    style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
+                    <span class="tf-card__fn">Selbstlernende Systeme</span><span class="tf-card__meta">They improve with
+                      every data set.</span>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Even <em>78%</em></span><span>Adap
+                        <em>12%</em></span><span>Learn <em>6%</em></span></div>
+                  </div>
+                  <div class="tf-card"
+                    style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
+                    <span class="tf-card__fn">Prognosen</span><span class="tf-card__meta">Knowing today what will be
+                      needed tomorrow.</span>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Prog
+                        <em>81%</em></span><span>Previously <em>11%</em></span><span>Trend <em>5%</em></span></div>
+                  </div>
+                  <div class="tf-card"
+                    style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
+                    <span class="tf-card__fn">KI-Assistenten</span><span class="tf-card__meta">Answering questions from
+                      customers and team members, around the clock.</span>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">AI - <em>88%</em></span><span>Chat
+                        <em>7%</em></span><span>Language <em>3%</em></span></div>
+                  </div>
+                  <div class="tf-card"
+                    style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
+                    <span class="tf-card__fn">Individuallösungen</span><span class="tf-card__meta">Custom machine and
+                      deep learning models, trained on your data.</span>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Individual
+                        <em>83%</em></span><span>Measure <em>10%</em></span><span>Special <em>4%</em></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- 03 · TECH STACK — Interactive Matrix & Skills Capabilities     -->
+      <!-- ============================================================= -->
+      <section id="techstack" class="akt techstack" aria-label="Tech Stack">
+        <div class="akt__index" aria-hidden="true">
+          <span class="akt__no">03</span>
+          <span class="akt__label">Tech Stack</span>
+        </div>
+
+        <div class="akt__pin techstack__pin">
+          <div class="stage techstack__stage">
+
+            <!-- Auftakt / Stichwort (Matches previous acts like AI Solutions & Software) -->
+            <div class="stichwort" aria-hidden="true">
+              <span class="stichwort__big">Engineered with modern tools.</span>
+            </div>
+
+            <div class="techstack__board">
+              <!-- Top Header Section (Matching User Reference) -->
+              <div class="ts-header">
+                <div class="ts-header__left">
+                  <span class="ts-header__tag">DEVELOPMENT</span>
+                  <h2 class="ts-header__title">
+                    <span>TECH</span>
+                    <span>STACK</span>
+                  </h2>
+                </div>
+                <div class="ts-header__right">
+                  <p class="ts-header__desc">
+                    A comprehensive suite of tools and technologies I use to build scalable, high-performance digital
+                    experiences.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Flowing Pill Cloud (Exact Matching Badges & Icons from Screenshot) -->
+              <div class="ts-pills" id="tsPills">
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"
+                    loading="lazy"><span>C++</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"
+                    loading="lazy"><span>Python</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"
+                    loading="lazy"><span>Java</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
+                    loading="lazy"><span>HTML</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"
+                    loading="lazy"><span>CSS</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                    alt="JavaScript" loading="lazy"><span>JavaScript</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
+                    loading="lazy"><span>React</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"
+                    loading="lazy"><span>Node.js</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+                    alt="Express.js" loading="lazy" style="filter:invert(1);"><span>Express.js</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg" alt="Three.js"
+                    loading="lazy" style="filter:invert(1);"><span>Three.js</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🎨</span><span>Framer</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">▲</span><span>Vercel</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🧵</span><span>Google Stitch</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"
+                    loading="lazy"><span>MySQL</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"
+                    loading="lazy"><span>MongoDB</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"
+                    loading="lazy"><span>GraphQL</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy"
+                    loading="lazy"><span>NumPy</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"
+                    loading="lazy"><span>Pandas</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🟧</span><span>Google Colab</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="Jupyter"
+                    loading="lazy"><span>Jupyter</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hadoop/hadoop-original.svg" alt="Hadoop"
+                    loading="lazy"><span>Hadoop</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg"
+                    alt="Kafka" loading="lazy"><span>Kafka</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🗺️</span><span>MapReduce</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🦈</span><span>Wireshark</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"
+                    loading="lazy"><span>Linux</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🐉</span><span>Kali Linux</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">👁️</span><span>Nmap</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🛡️</span><span>OpenVAS</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🎯</span><span>DVWA</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🧱</span><span>Firewall</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">♾️</span><span>n8n</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🔌</span><span>MCP</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🦜🔗</span><span>LangChain</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🕸️</span><span>LangGraph</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg"
+                    alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🎭</span><span>Playwright</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">⚡</span><span>Cursor</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"
+                    loading="lazy"><span>VS Code</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"
+                    loading="lazy"><span>Docker</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"
+                    loading="lazy"><span>Git</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
+                    loading="lazy" style="filter:invert(1);"><span>GitHub</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg"
+                    alt="Windows" loading="lazy"><span>Windows</span></div>
+              </div>
+
+              <!-- Footer Meta -->
+              <div class="ts-footer">
+                <span class="ts-footer__pulse" aria-hidden="true"></span>
+                <span><strong>42 Technologies</strong> · Production-Ready &amp; Scalable Architecture</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="akt5" class="akt" aria-label="App &amp; Web development">
+        <div class="akt__pin akt5__pin">
+          <div class="stage">
+            <div class="stichwort" aria-hidden="true">
+              <span class="stichwort__big">And what about for your pocket?</span>
+            </div>
+
+            <!-- Das Datenblatt einer App: Produkt-Shot mit Maßlinien-Callouts,
+               jede Fähigkeit wird auf dem Screen live demonstriert -->
+            <div class="app" aria-hidden="true">
+              <div class="phone">
+                <div class="phone__frame">
+                  <span class="phone__key phone__key--pwr" aria-hidden="true"></span>
+                  <span class="phone__key phone__key--v1" aria-hidden="true"></span>
+                  <span class="phone__key phone__key--v2" aria-hidden="true"></span>
+                  <div class="phone__screen">
+                    <span class="phone__island" aria-hidden="true"></span>
+                    <div class="phone__status" aria-hidden="true">
+                      <span class="phone__time">9:41</span>
+                      <span class="phone__glyphs"><i class="pg-bars"><b></b><b></b><b></b><b></b></i><i
+                          class="pg-batt"></i></span>
+                    </div>
+
+                    <!-- neutrale App -->
+                    <div class="papp">
+                      <div class="papp__head"><span class="papp__title"></span><span class="papp__dot"></span></div>
+                      <div class="papp__card"></div>
+                      <span class="papp__row"
+                        style="--w: 100%; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"></span>
+                      <span class="papp__row"
+                        style="--w: 78%; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"></span>
+                      <span class="papp__row"
+                        style="--w: 56%; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"></span>
+                      <div class="papp__tabs"><i class="on"></i><i></i><i></i><i></i></div>
+                    </div>
+
+                    <!-- Demo · Push -->
+                    <div class="push" aria-hidden="true">
+                      <span class="push__icon push__icon--mono">✓</span>
+                      <span class="push__body"><strong>news</strong><span>just now</span></span>
+                    </div>
+
+                    <!-- Demo · Offline -->
+                    <span class="poff">✈︎ Available offline</span>
+
+                    <!-- Demo · Kamera -->
+                    <div class="pscan">
+                      <span class="pscan__vf"><i></i><i></i><i></i><i></i><b class="pscan__line"
+                          style="top: 114em;"></b></span>
+                      <span class="pscan__tag">Code recognized</span>
+                    </div>
+
+                    <!-- Demo · Standort -->
+                    <div class="pmap" style="opacity: 0;">
+                      <span class="pmap__pin"></span>
+                    </div>
+
+                    <!-- Finale · Homescreen -->
+                    <div class="phome" style="opacity: 1;">
+                      <i></i><i></i><i></i><i></i>
+                      <i></i><i class="is-app"></i><i></i><i></i>
+                      <i></i><i></i><i></i><i></i>
+                    </div>
+
+                    <span class="phone__homebar" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="app__co app__co--r">Push</span>
+              <span class="app__co app__co--l">Offline</span>
+              <span class="app__co app__co--r">camera</span>
+              <span class="app__co app__co--l">Location</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.journey -->
+
+    <!-- ============================================================= -->
+    <!-- SPIEL GEGEN DIE KI — ZEICHNEN (Live-Bilderkennung)             -->
+    <!-- ============================================================= -->
+    <section id="spiel" class="game draw" aria-label="Game – Drawing with AI">
+      <header class="game__head">
+        <h2 class="game__title">Can the AI ​​guess what you're drawing?</h2>
+        <p class="game__desc">Draw the given word; the AI ​​will guess along with you live. Can you guess it together
+          before time runs out?<button class="oracle__info" type="button" aria-label="Show game rules">?<span
+              class="oracle__tip" role="tooltip">A real neural network, right here in the browser, trained on thousands
+              of doodles. It guesses along with you as you draw. Can you get it to recognize your word before time runs
+              out? Trained on the Google Quick, Draw! dataset (CC BY 4.0).</span></button></p>
+      </header>
+
+      <div class="game__stage draw__stage" id="drawStage">
+        <div class="draw__top">
+          <div class="draw__task">Draw <strong id="drawWord">Segelboot</strong></div>
+          <div class="draw__score"><strong id="drawScore">0</strong> detected</div>
+        </div>
+
+        <div class="draw__timer" aria-hidden="true"><span id="drawTimerBar" style="width: 100%;"></span></div>
+
+        <div class="draw__canvas-wrap">
+          <canvas id="drawCanvas" class="draw__canvas" aria-label="drawing area" width="481" height="481"></canvas>
+          <span class="draw__hint" id="drawHint">Here we draw</span>
+          <div class="draw__result" id="drawResult" hidden="">
+            <p class="draw__result-head" id="drawResultHead"></p>
+            <button class="oracle__again" id="drawNext" type="button">Next word</button>
+          </div>
+        </div>
+
+        <!-- Röntgenblick ins echte Netz: Faltungsschichten + Klassifikation feuern live -->
+        <div class="draw__net" aria-hidden="true">
+          <canvas id="drawViz" class="draw__viz" width="483" height="188"></canvas>
+        </div>
+
+        <div class="draw__guess" id="drawGuess" data-state="idle">
+          <span class="draw__guess-label">The AI ​​sees</span>
+          <span class="draw__guess-word" id="drawGuessWord" aria-live="polite">…</span>
+          <ul class="draw__guess-list" id="drawGuessList" aria-hidden="true"></ul>
+        </div>
+
+        <div class="draw__tools">
+          <button class="draw__tool" id="drawClear" type="button">Delete</button>
+          <button class="draw__tool" id="drawSkip" type="button">New word</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- SO LÄUFT'S & LIVE STATS — 5 Sticky-Stacking-Panels              -->
+    <!-- ============================================================= -->
+    <section id="ablauf" class="stack devstats devstats--stack" aria-label="Process and Developer Stats">
+      <article class="stack__panel stack__panel--1">
+        <div class="stack__inner">
+          <span class="stack__num">01</span>
+          <h2 class="stack__h">Your idea is the design.</h2>
+          <p class="stack__p">Tell me what you're planning. That's all you need to start with.</p>
+        </div>
+      </article>
+      <article class="stack__panel stack__panel--2">
+        <div class="stack__inner">
+          <span class="stack__num">02</span>
+          <h2 class="stack__h">I'm going to build something solid out of it.</h2>
+          <p class="stack__p">Thoughtfully planned, cleanly implemented, visible piece by piece.</p>
+        </div>
+      </article>
+      <article class="stack__panel stack__panel--3">
+        <div class="stack__inner">
+          <span class="stack__num">03</span>
+          <h2 class="stack__h">Built to inspire.</h2>
+          <p class="stack__p">Software, website or app: finished, reliable and used with pleasure.</p>
+        </div>
+      </article>
+
+      <!-- Panel 4: GitHub Activity (Dark Canvas #090c10) -->
+      <article class="devstats__panel devstats__panel--github" id="stats">
+        <div class="devstats__inner">
+
+          <!-- Controls Bar (Handle Switcher & Refresh) -->
+          <div class="devstats__controls">
+            <div class="devstats__handles-summary" id="devstatsSummary">
+              <!-- Rendered by live-stats.js -->
+            </div>
+            <div class="devstats__actions">
+              <button type="button" class="devstats__btn devstats__btn--ghost" id="devstatsRefresh">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                </svg>
+                Refresh
+              </button>
+              <button type="button" class="devstats__btn devstats__btn--primary" id="devstatsOpenModal">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Customize Handles
+              </button>
+            </div>
+          </div>
+
+          <header class="devstats__header">
+            <h2 class="devstats__title">GitHub Activity</h2>
+            <p class="devstats__desc">
+              Live statistics, repository activity, and contribution graph fetched directly from GitHub:
+            </p>
+          </header>
+
+          <!-- Stat Counters (Cyan big numbers) -->
+          <div class="devstats__stat-counters">
+            <div class="devstats__counter-item">
+              <div class="devstats__counter-num" id="ghPublicRepos">16</div>
+              <div class="devstats__counter-lbl">PUBLIC REPOS</div>
+            </div>
+            <div class="devstats__counter-item">
+              <div class="devstats__counter-num" id="ghFollowers">1</div>
+              <div class="devstats__counter-lbl">FOLLOWERS</div>
+            </div>
+            <div class="devstats__counter-item">
+              <div class="devstats__counter-num" id="ghFollowing">1</div>
+              <div class="devstats__counter-lbl">FOLLOWING</div>
+            </div>
+          </div>
+
+          <!-- Live Contribution Activity Card -->
+          <div class="devstats__contrib-card">
+            <div class="devstats__contrib-head">
+              <div class="devstats__contrib-title">Live Contribution Activity</div>
+              <a href="https://github.com/DAX1208" target="_blank" rel="noopener" class="devstats__contrib-handle"
+                id="ghHandleLink">
+                GitHub: <strong>@DAX1208</strong>
+              </a>
+            </div>
+
+            <div class="devstats__contrib-wrapper">
+              <div class="devstats__heatmap" id="githubHeatmap">
+                <!-- Heatmap grid generated dynamically by live-stats.js -->
+              </div>
+            </div>
+
+            <div class="devstats__contrib-foot">
+              <a href="https://github.com/DAX1208" target="_blank" rel="noopener" class="devstats__arrow-link"
+                id="ghCommitHistoryLink">
+                View full commit history on GitHub ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Panel 2: LeetCode Activity (Vivid Royal Blue #2563eb) -->
+      <article class="devstats__panel devstats__panel--leetcode" id="leetcodeSection">
+        <div class="devstats__inner">
+
+          <header class="devstats__header">
+            <h2 class="devstats__title">LeetCode Activity</h2>
+            <p class="devstats__desc">
+              Live statistics, algorithmic problem solving breakdown, and submission calendar fetched directly from
+              LeetCode:
+            </p>
+          </header>
+
+          <!-- Stat Counters (White big numbers) -->
+          <div class="devstats__stat-counters">
+            <div class="devstats__counter-item">
+              <div class="devstats__counter-num" id="lcTotalSolved">40</div>
+              <div class="devstats__counter-lbl">PROBLEMS SOLVED</div>
+            </div>
+            <div class="devstats__counter-item">
+              <div class="devstats__counter-num" id="lcEasySolved">22</div>
+              <div class="devstats__counter-lbl">EASY SOLVED</div>
+            </div>
+            <div class="devstats__counter-item">
+              <div class="devstats__counter-num" id="lcMedHardSolved">18</div>
+              <div class="devstats__counter-lbl">MEDIUM &amp; HARD</div>
+            </div>
+          </div>
+
+          <!-- Live Submission Activity Card -->
+          <div class="devstats__contrib-card">
+            <div class="devstats__contrib-head">
+              <div class="devstats__contrib-title" id="lcContribTitle">Live Submission Activity</div>
+              <a href="https://leetcode.com/u/dax_1208/" target="_blank" rel="noopener" class="devstats__contrib-handle"
+                id="lcHandleLink">
+                LeetCode: <strong>@dax_1208</strong>
+              </a>
+            </div>
+
+            <div class="devstats__contrib-wrapper">
+              <div class="devstats__heatmap" id="leetcodeHeatmap">
+                <!-- Heatmap grid generated dynamically by live-stats.js -->
+              </div>
+            </div>
+
+            <div class="devstats__contrib-foot">
+              <a href="https://leetcode.com/u/dax_1208/" target="_blank" rel="noopener" class="devstats__arrow-link"
+                id="lcProfileLink">
+                View full problem solving profile on LeetCode ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Customize Handles Modal -->
+      <div class="devstats__modal-backdrop" id="devstatsModalBackdrop">
+        <div class="devstats__modal">
+          <h3 class="devstats__modal-h">Customize Profile Handles</h3>
+          <p class="devstats__modal-p">Set your handles to pull live metrics from GitHub and LeetCode.</p>
+
+          <div class="devstats__form-field">
+            <label for="devstatsInputGithub">GitHub Username</label>
+            <input type="text" id="devstatsInputGithub" class="devstats__input" placeholder="e.g. DAX1208">
+          </div>
+
+          <div class="devstats__form-field">
+            <label for="devstatsInputLeetcode">LeetCode Handle</label>
+            <input type="text" id="devstatsInputLeetcode" class="devstats__input" placeholder="e.g. dax_1208">
+          </div>
+
+          <div class="devstats__modal-actions">
+            <button type="button" class="devstats__btn devstats__btn--ghost" id="devstatsCancel">Cancel</button>
+            <button type="button" class="devstats__btn devstats__btn--primary" id="devstatsSave">Save &amp;
+              Sync</button>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- Panel 6: Contact / Write Me (Clean Editorial White Card) -->
+      <article id="kontakt" class="stack__panel finale" aria-label="contact">
+        <div class="finale__inner">
+          <p class="finale__pre">write me</p>
+
+          <!-- Stufe 1: das Prompt-Feld -->
+          <div class="prompt" id="prompt">
+            <div class="prompt__line">
+              <span class="prompt__prefix">Hey Dax,</span><span class="prompt__field"><textarea id="promptInput"
+                  class="prompt__input" rows="1" placeholder="build an app, automate a workflow…"
+                  aria-label="Your message to Dax Chauhan" spellcheck="false" style="height: 70px;"></textarea><span
+                  class="prompt__tap" aria-hidden="true"></span></span><span class="prompt__caret"
+                aria-hidden="true"></span>
+            </div>
+            <span class="prompt__cue" aria-hidden="true">Click &amp; start typing</span>
+            <button class="prompt__send is-visible" id="promptSend" type="button">Send →</button>
+          </div>
+
+          <!-- Stufe 2: das Formular (Nachricht kommt vorausgefüllt) -->
+          <form aria-label="Contact form" class="cform" hidden="" id="cform" method="POST"
+            action="https://formsubmit.co/dev312770@gmail.com" name="kontakt">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_subject" value="New Portfolio Message for Dax Chauhan">
+            <div class="cform__grid">
+              <label class="cfield"><span>name</span><input type="text" name="name" id="cname" autocomplete="name"
+                  placeholder="Your name" required=""></label>
+              <label class="cfield"><span>e-mail</span><input type="email" name="email" id="cemail" autocomplete="email"
+                  placeholder="you@example.com" required=""></label>
+            </div>
+            <label class="cfield"><span>Message</span><textarea name="message" id="cmessage" rows="4"
+                required=""></textarea></label>
+            <div class="cform__actions">
+              <button type="button" class="cbtn cbtn--ghost" id="cformBack">← back</button>
+              <button type="submit" class="cbtn cbtn--send" id="cformSubmit">Submit Message</button>
+            </div>
+            <p class="cform__note">Direct email: <a href="mailto:dev312770@gmail.com"
+                style="color:var(--accent);font-weight:600;">dev312770@gmail.com</a> · <button type="button"
+                id="copyEmailBtn"
+                style="background:none;border:none;color:var(--accent);cursor:pointer;font-family:inherit;font-size:inherit;text-decoration:underline;padding:0;">Copy
+                Email</button> · Nadiad, Gujarat, India</p>
+          </form>
+
+          <!-- Stufe 3: Bestätigung -->
+          <div class="cdone" id="cdone" hidden="">
+            <span class="cdone__check" aria-hidden="true">✓</span>
+            <p class="cdone__title" id="cdoneTitle">Message Recorded &amp; Sent!</p>
+            <p class="cdone__sub" id="cdoneSub">Your message has been safely recorded. You can also open Gmail with this
+              message pre-filled with one click.</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+              <a href="#" class="cbtn cbtn--send" id="cdoneGmail" target="_blank" rel="noopener"
+                style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Open in Gmail ↗</a>
+              <a href="mailto:dev312770@gmail.com" class="cbtn cbtn--ghost" id="cdoneMailto"
+                style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Open Mail App ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sitefooter">
+          <span>© 2026 Dax Chauhan · All rights reserved</span>
+          <nav class="sitefooter__links" aria-label="Connect &amp; Social">
+            <a href="https://www.linkedin.com/in/dax-chauhan-5923003bb/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/DAX1208" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://leetcode.com/u/dax_1208/" target="_blank" rel="noopener">LeetCode</a>
+            <a href="resume.html" target="_blank">Resume / CV ↗</a>
+          </nav>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <!-- Vendor (lokal, self-contained) -->
+  <script src="./js/gsap.min.js"></script>
+  <script src="./js/ScrollTrigger.min.js"></script>
+  <script src="./js/lenis.min.js"></script>
+  <script src="./js/split-type.min.js"></script>
+  <!-- ?v= bei Änderungen hochzählen: zwingt Browser, die frische Datei zu
+       laden (Safari bedient JS sonst gern aus dem Heuristik-Cache) -->
+  <script src="./js/mascot.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/acts.js"></script>
+  <script src="./js/neural.js"></script>
+  <script src="./js/qd_infer.js"></script>
+  <script src="./js/qd_model.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/live-stats.js"></script>
+
+  <!-- Handle Customization Modal -->
+  <div class="devstats__modal-backdrop" id="devstatsModal">
+    <div class="devstats__modal">
+      <h3 class="devstats__modal-h">Configure Usernames</h3>
+      <p class="devstats__modal-p">Enter your handles below to fetch and display your personal coding stats in real
+        time.</p>
+      <form id="devstatsForm">
+        <div class="devstats__form-field">
+          <label for="handleGithub">GitHub Username</label>
+          <input type="text" id="handleGithub" class="devstats__input" placeholder="e.g. DAX1208">
+        </div>
+        <div class="devstats__form-field">
+          <label for="handleLeetcode">LeetCode Username</label>
+          <input type="text" id="handleLeetcode" class="devstats__input" placeholder="e.g. dax_1208">
+        </div>
+        <div class="devstats__form-field">
+          <label for="handleHackerrank">HackerRank Username</label>
+          <input type="text" id="handleHackerrank" class="devstats__input" placeholder="e.g. 24IT007">
+        </div>
+        <div class="devstats__form-field">
+          <label for="handleCodeforces">Codeforces Handle (Optional)</label>
+          <input type="text" id="handleCodeforces" class="devstats__input" placeholder="Optional handle">
+        </div>
+        <div class="devstats__modal-actions">
+          <button type="button" class="devstats__btn devstats__btn--ghost" id="devstatsCancelModal">Cancel</button>
+          <button type="submit" class="devstats__btn devstats__btn--primary">Save &amp; Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>

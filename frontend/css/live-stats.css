@@ -1,0 +1,811 @@
+/* ==========================================================================
+   LIVE DEVELOPER STATS & CODING METRICS COMPONENT
+   Matches the requested GitHub & Problem Solving Activity Design:
+   Dark background, glowing cyan stat counters, interactive contribution graph,
+   and clean repository & competitive programming cards.
+   ========================================================================== */
+
+.devstats {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  color: #f1f5f9;
+  overflow: visible;
+  font-family: var(--font-body, "Inter", sans-serif);
+}
+
+/* Sticky-Stacking Panels (same signature effect as .stack__panel) */
+.devstats__panel {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px clamp(16px, 3.5vw, 40px) 70px;
+  border-radius: 36px 36px 0 0;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Panel 1: GitHub Activity (Dark Obsidian Canvas) */
+.devstats__panel--github {
+  background: #090c10;
+  box-shadow: 0 -24px 60px -26px rgba(0, 0, 0, 0.75);
+  z-index: 10;
+}
+
+/* Panel 2: LeetCode Activity (Electric Royal Blue #2563eb) */
+.devstats__panel--leetcode {
+  background: #2563eb;
+  box-shadow: 0 -28px 70px -24px rgba(0, 0, 0, 0.85);
+  z-index: 20;
+}
+
+.devstats__inner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Control Bar (Handle Switcher & Refresh) */
+.devstats__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.devstats__handles-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.devstats__handle-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.devstats__handle-pill strong {
+  color: #22d3ee;
+  font-weight: 600;
+}
+
+.devstats__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.devstats__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.devstats__btn--primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.devstats__btn--primary:hover {
+  background: #1d4ed8;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.35);
+}
+
+.devstats__btn--ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.devstats__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Sections */
+.devstats__section {
+  position: relative;
+}
+
+.devstats__section--spaced {
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.devstats__header {
+  margin-bottom: 32px;
+}
+
+.devstats__title {
+  font-family: var(--font-serif, "Instrument Serif", Georgia, serif);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  margin: 0 0 10px 0;
+}
+
+.devstats__desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #94a3b8;
+  max-width: 720px;
+  margin: 0;
+}
+
+/* Big Stat Numbers (Cyan / Teal highlight) */
+.devstats__stat-counters {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(32px, 6vw, 72px);
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.devstats__counter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.devstats__counter-num {
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: clamp(40px, 5.5vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #22d3ee;
+  text-shadow: 0 0 24px rgba(34, 211, 238, 0.3);
+}
+
+.devstats__counter-num--gold {
+  color: #fbbf24;
+  text-shadow: 0 0 24px rgba(251, 191, 36, 0.3);
+}
+
+.devstats__counter-lbl {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-top: 10px;
+}
+
+/* Contribution Activity Card */
+.devstats__contrib-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px 28px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  margin-bottom: 40px;
+}
+
+.devstats__contrib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.devstats__contrib-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.devstats__contrib-handle {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 13px;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.devstats__contrib-handle strong {
+  color: #22d3ee;
+}
+
+.devstats__contrib-handle:hover strong {
+  text-decoration: underline;
+}
+
+.devstats__contrib-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0 12px;
+}
+
+.devstats__heatmap-svg {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  min-width: 720px;
+}
+
+.devstats__heat-label {
+  fill: #64748b;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.devstats__heat-rect {
+  transition: opacity 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+}
+
+.devstats__heat-rect:hover {
+  filter: brightness(1.35) drop-shadow(0 0 5px rgba(34, 211, 238, 0.7));
+  opacity: 1;
+}
+
+.devstats__heat-rect--l0 { fill: #161f2e; }
+.devstats__heat-rect--l1 { fill: #0e7490; }
+.devstats__heat-rect--l2 { fill: #0891b2; }
+.devstats__heat-rect--l3 { fill: #06b6d4; }
+.devstats__heat-rect--l4 { 
+  fill: #22d3ee; 
+  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.5));
+}
+
+.devstats__contrib-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.devstats__arrow-link {
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  color: #22d3ee;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.devstats__arrow-link:hover {
+  color: #67e8f9;
+  transform: translateX(3px);
+}
+
+/* Recent Repositories Section */
+.devstats__repos-section {
+  margin-top: 36px;
+}
+
+.devstats__section-subhead {
+  font-size: 18px;
+  font-weight: 500;
+  color: #e2e8f0;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.01em;
+}
+
+.devstats__repos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.devstats__repo-card {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.devstats__repo-card:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -8px rgba(34, 211, 238, 0.15);
+}
+
+.devstats__repo-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.devstats__repo-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 15px;
+  font-weight: 600;
+  color: #22d3ee;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.devstats__repo-name:hover {
+  color: #67e8f9;
+  text-decoration: underline;
+}
+
+.devstats__repo-icon {
+  color: #f59e0b;
+}
+
+.devstats__repo-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #94a3b8;
+  margin: 12px 0 16px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.devstats__repo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  color: #64748b;
+}
+
+.devstats__repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: #22d3ee;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.devstats__repo-btn:hover {
+  background: #22d3ee;
+  color: #090c10;
+  border-color: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.4);
+  transform: translateY(-1px);
+}
+
+.devstats__repo-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+}
+
+.devstats__lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.devstats__lang-dot--ts { background: #3178c6; }
+.devstats__lang-dot--js { background: #f7df1e; }
+.devstats__lang-dot--py { background: #3572a5; }
+.devstats__lang-dot--cpp { background: #f34b7d; }
+
+.devstats__repo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Dual Grid: LeetCode + HackerRank */
+.devstats__dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 24px;
+}
+
+.devstats__platform-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.devstats__platform-body {
+  padding: 8px 0 16px;
+}
+
+/* LeetCode Difficulty Bars */
+.devstats__lc-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.devstats__lc-total {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.devstats__lc-total small {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.devstats__lc-rank {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.devstats__diff-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.devstats__diff-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.devstats__diff-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+}
+
+.devstats__diff-lbl--easy { color: #10b981; font-weight: 600; }
+.devstats__diff-lbl--medium { color: #f59e0b; font-weight: 600; }
+.devstats__diff-lbl--hard { color: #ef4444; font-weight: 600; }
+
+.devstats__diff-count {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.devstats__diff-bar-bg {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.devstats__diff-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.devstats__diff-bar-fill--easy { 
+  background: #10b981; 
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); 
+}
+.devstats__diff-bar-fill--medium { 
+  background: #f59e0b; 
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); 
+}
+.devstats__diff-bar-fill--hard { 
+  background: #ef4444; 
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); 
+}
+
+/* HackerRank Domain List */
+.devstats__hr-domains {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.devstats__hr-domain-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.devstats__hr-domain-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(34, 211, 238, 0.25);
+}
+
+.devstats__hr-domain-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.devstats__hr-domain-stars {
+  color: #fbbf24;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.devstats__hr-domain-pts {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  color: #94a3b8;
+  margin-left: 8px;
+}
+
+/* Handle Modal Dialog */
+.devstats__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.devstats__modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.devstats__modal {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  padding: 32px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
+
+.devstats__modal-h {
+  font-family: var(--font-serif, "Instrument Serif", Georgia, serif);
+  font-size: 28px;
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.devstats__modal-p {
+  font-size: 14px;
+  color: #94a3b8;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.devstats__form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.devstats__form-field label {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.devstats__input {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.devstats__input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+}
+
+.devstats__modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .devstats__panel {
+    padding: 48px 16px 64px;
+    min-height: auto;
+    position: relative !important;
+    top: auto !important;
+  }
+  .devstats__controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .devstats__actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .devstats__stat-counters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
+  }
+  .devstats__counter-num {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+  .devstats__dual-grid {
+    grid-template-columns: 1fr;
+  }
+  .devstats__repos-grid {
+    grid-template-columns: 1fr;
+  }
+  .devstats__contrib-card {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .devstats__title {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+  .devstats__stat-counters {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+  }
+  .devstats__counter-num {
+    font-size: 30px;
+  }
+  .devstats__counter-lbl {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+}
+
+/* ==========================================================================
+   LEETCODE PANEL ON VIVID ROYAL BLUE (#2563eb)
+   ========================================================================== */
+.devstats__panel--leetcode .devstats__title {
+  color: #ffffff;
+}
+
+.devstats__panel--leetcode .devstats__desc {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.devstats__panel--leetcode .devstats__counter-num {
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(255, 255, 255, 0.6);
+}
+
+.devstats__panel--leetcode .devstats__counter-lbl {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.devstats__panel--leetcode .devstats__contrib-card {
+  background: rgba(10, 25, 60, 0.78);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+.devstats__panel--leetcode .devstats__contrib-title {
+  color: #ffffff;
+}
+
+.devstats__panel--leetcode .devstats__contrib-handle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.devstats__panel--leetcode .devstats__contrib-handle strong {
+  color: #67e8f9;
+}
+
+.devstats__panel--leetcode .devstats__arrow-link {
+  color: #bfdbfe;
+}
+
+.devstats__panel--leetcode .devstats__arrow-link:hover {
+  color: #ffffff;
+}
+
+.devstats__panel--leetcode .devstats__heat-label {
+  fill: #93c5fd;
+}
+
+.devstats__panel--leetcode .devstats__heat-rect--l0 {
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.devstats__panel--leetcode .devstats__section-subhead {
+  color: #ffffff;
+}
+
+.devstats__panel--leetcode .devstats__repo-card {
+  background: rgba(10, 25, 60, 0.78);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.35);
+}
+
+.devstats__panel--leetcode .devstats__repo-card:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+.devstats__panel--leetcode .devstats__repo-name {
+  color: #ffffff;
+}
+
+.devstats__panel--leetcode .devstats__repo-desc {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.devstats__panel--leetcode .devstats__repo-meta {
+  color: rgba(255, 255, 255, 0.75);
+}
+

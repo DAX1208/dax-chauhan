@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dax Chauhan – Resume</title>
+  <meta name="description"
+    content="Resume of Dax Chauhan – Full-Stack Developer & AI Solutions Engineer. Charusat University – CSPIT.">
+  <link rel="icon" type="image/png" href="./assets/favicon-round.png">
+
+  <style>
+    /* ==========================================================================
+       LaTeX / Harvard Jake's Resume Format
+       Pixel-perfect replica of the reference design with high-fidelity print styles
+       ========================================================================== */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-serif: 'Times New Roman', Times, 'TeX Gyre Termes', 'Computer Modern Serif', Georgia, serif;
+      --page-bg: #4a4d50;
+      --sheet-bg: #ffffff;
+      --text-color: #000000;
+      --border-color: #000000;
+      --link-color: #000000;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background-color: var(--page-bg);
+      color: var(--text-color);
+      line-height: 1.35;
+      font-size: 10pt;
+      padding: 24px 16px 48px 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Top Control Bar (Screen only) */
+    .top-bar {
+      max-width: 8.5in;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #2b2d30;
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .top-btn:hover {
+      background: #383b40;
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .top-btn--primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .top-btn--primary:hover {
+      background: #1d4ed8;
+    }
+
+    /* Sheet: Standard 8.5 x 11 in (Letter) / A4 Page */
+    .resume-sheet {
+      width: 100%;
+      max-width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      background: var(--sheet-bg);
+      color: var(--text-color);
+      padding: 0.5in 0.65in;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .header__name {
+      font-size: 24pt;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 3px;
+      line-height: 1.1;
+    }
+
+    .header__contacts {
+      font-size: 9.8pt;
+      color: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      line-height: 1.4;
+    }
+
+    .header__contacts span,
+    .header__contacts a {
+      color: #000000;
+    }
+
+    .header__sep {
+      margin: 0 6px;
+      color: #000000;
+      user-select: none;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 10px;
+    }
+
+    .section__title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+      padding-bottom: 1px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Entry Headers: Two Column layout */
+    .entry {
+      margin-bottom: 7px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      font-size: 10pt;
+    }
+
+    .entry__title {
+      font-weight: 700;
+    }
+
+    .entry__right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .entry__sub {
+      font-style: italic;
+      font-size: 9.6pt;
+    }
+
+    /* Lists and Bullet Points */
+    .bullet-list {
+      list-style-type: disc;
+      padding-left: 17px;
+      margin-top: 2px;
+      margin-bottom: 3px;
+    }
+
+    .bullet-list li {
+      font-size: 9.4pt;
+      line-height: 1.34;
+      margin-bottom: 2px;
+      text-align: justify;
+    }
+
+    .bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Technical Skills Line layout */
+    .skills-block {
+      font-size: 9.6pt;
+      line-height: 1.42;
+    }
+
+    .skill-line {
+      margin-bottom: 2px;
+    }
+
+    .skill-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-weight: 700;
+    }
+
+    /* Print Styles: Exact 1-page output */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.45in 0.55in;
+      }
+
+      body {
+        background: transparent !important;
+        padding: 0 !important;
+        font-size: 9.5pt;
+        color: #000000 !important;
+      }
+
+      .top-bar {
+        display: none !important;
+      }
+
+      .resume-sheet {
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .section {
+        margin-bottom: 8px !important;
+      }
+
+      .entry {
+        margin-bottom: 6px !important;
+      }
+
+      .bullet-list li {
+        font-size: 9.2pt !important;
+        line-height: 1.3 !important;
+      }
+
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Screen Action Bar -->
+  <div class="top-bar">
+    <a href="index.html" class="top-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      Back to Portfolio
+    </a>
+    <button onclick="window.print()" class="top-btn top-btn--primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <!-- Main Sheet Container -->
+  <main class="resume-sheet">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <h1 class="header__name">Dax Chauhan</h1>
+      <div class="header__contacts">
+        <span>+91 7046819370</span>
+        <span class="header__sep">|</span>
+        <a href="mailto:dev312770@gmail.com">dev312770@gmail.com</a>
+        <span class="header__sep">|</span>
+        <a href="https://www.linkedin.com/in/dax-chauhan-5923003bb/" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="header__sep">|</span>
+        <a href="https://github.com/DAX1208" target="_blank" rel="noopener">GitHub</a>
+        <span class="header__sep">|</span>
+        <a href="index.html">Portfolio</a>
+      </div>
+    </header>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section">
+      <h2 class="section__title">Education</h2>
+      <div class="entry">
+        <div class="entry__row">
+          <div class="entry__title">Charusat University – CSPIT</div>
+          <div class="entry__right">Anand, Gujarat</div>
+        </div>
+        <div class="entry__row">
+          <div class="entry__sub">B.Tech Information Technology | CGPA: 7.04/10</div>
+          <div class="entry__right entry__sub">2024 – 2028</div>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>Relevant Coursework:</strong> DBMS, OOPs, Algorithm Analysis, Mathematics for ML, Computer
+            Networks, Software Engineering, Operating Systems</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section class="section">
+      <h2 class="section__title">Technical Skills</h2>
+      <div class="skills-block">
+        <div class="skill-line">
+          <span class="skill-label">Languages:</span> Python, C++, Java, JavaScript, TypeScript, C, HTML/CSS
+        </div>
+        <div class="skill-line">
+          <span class="skill-label">Frameworks:</span> Node.js, Express.js, React, FastAPI, Three.js, GSAP
+        </div>
+        <div class="skill-line">
+          <span class="skill-label">AI & Automation:</span> n8n Workflows, Python Scripting ,
+        </div>
+        <div class="skill-line">
+          <span class="skill-label">Cloud & Tools:</span> Atlas, Git, GitHub, Docker, Postman, Linux, Kali Linux, VS
+          Code
+        </div>
+        <div class="skill-line">
+          <span class="skill-label">Databases:</span> MongoDB, MySQL, SQL
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section">
+      <h2 class="section__title">Projects</h2>
+
+      <!-- CampusNav -->
+      <div class="entry">
+        <div class="entry__row">
+          <div class="entry__title">CampusNav | <span style="font-weight:400; font-style:italic;">TypeScript, React,
+              Node.js, Express.js, Leaflet, Vite</span></div>
+          <div class="entry__right entry__sub">Jan. 2026 – Present</div>
+        </div>
+        <ul class="bullet-list">
+          <li>Architected an interactive campus navigation and facility directory platform tailored for <strong>CHARUSAT
+              University</strong> campus visitors, faculty, and 8,000+ students</li>
+          <li>Engineered an intuitive spatial search and routing pipeline to locate university departments, academic
+            blocks, labs, and student amenities in real-time</li>
+          <li>Designed a modular, decoupled frontend architecture with TypeScript, minimizing bundle footprint and
+            ensuring sub-second route rendering across mobile and desktop</li>
+          <li>Impact: Streamlined university orientation workflows by replacing static PDF campus maps with interactive
+            GPS-aligned directional wayfinding</li>
+        </ul>
+      </div>
+
+      <!-- W-Automation -->
+      <div class="entry">
+        <div class="entry__row">
+          <div class="entry__title">W-Automation | <span style="font-weight:400; font-style:italic;">Python, Groq LLM, n8n, Webhooks, WhatsApp Cloud API, SQLite</span></div>
+          <div class="entry__right entry__sub">Jan. 2026 – Feb. 2026</div>
+        </div>
+        <ul class="bullet-list">
+          <li>Architected an autonomous conversational agent handling real-time customer messaging workflows with persistent session context memory</li>
+          <li>Integrated ultra-low latency Groq Llama inference models via automated n8n pipelines, reducing automated inquiry response latency to <strong>&lt;800ms</strong></li>
+          <li>Built webhook listeners and fallback handling to classify incoming intent, automate routine business FAQs, and escalate complex queries without manual intervention</li>
+        </ul>
+      </div>
+
+      <!-- Chess AI -->
+      <div class="entry">
+        <div class="entry__row">
+          <div class="entry__title">Chess AI | <span style="font-weight:400; font-style:italic;">JavaScript, Node.js, Express.js, n8n, Webhooks, HTML/CSS</span></div>
+          <div class="entry__right entry__sub">Dec. 2025 – Jan. 2026</div>
+        </div>
+        <ul class="bullet-list">
+          <li>Architected a browser-based conversational chess AI platform integrating an interactive chessboard interface with an automated <strong>n8n workflow backend</strong></li>
+          <li>Engineered a custom Node.js/Express proxy server resolving cross-origin (CORS) constraints and forwarding live game states via secure webhooks</li>
+          <li>Implemented contextual chat assistance and move recommendation heuristics, evaluating board positions and delivering tactical advice in real-time</li>
+        </ul>
+      </div>
+
+      <!-- Nova -->
+      <div class="entry">
+        <div class="entry__row">
+          <div class="entry__title">Nova – Desktop AI Assistant | <span style="font-weight:400; font-style:italic;">Python, SpeechRecognition, Pyttsx3, Groq LLM, OS Automation</span></div>
+          <div class="entry__right entry__sub">Oct. 2025 – Nov. 2025</div>
+        </div>
+        <ul class="bullet-list">
+          <li>Architected an intelligent voice-controlled desktop assistant executing hands-free system operations, application management, and web navigation</li>
+          <li>Engineered a real-time speech pipeline combining Python <strong>SpeechRecognition</strong> for voice transcription and <strong>Pyttsx3</strong> for low-latency audio synthesis</li>
+          <li>Integrated <strong>Groq LLM API</strong> for intent classification, query resolution, and automated desktop task execution with sub-second response times</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== PROBLEM SOLVING ==================== -->
+    <section class="section">
+      <h2 class="section__title">Problem Solving</h2>
+      <div class="skills-block">
+        <div class="skill-line">
+          <strong>LeetCode:</strong> 180+ problems solved | Data Structures & Algorithms (LeetCode, GFG, Striver SDE Sheet)
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+
+</html>
