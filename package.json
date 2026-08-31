@@ -1,0 +1,9 @@
+{
+  "name": "dax-chauhan-portfolio",
+  "version": "1.0.0",
+  "description": "Dax Chauhan — Developer Portfolio",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "resend": "^4.0.0"
+  }
+}
