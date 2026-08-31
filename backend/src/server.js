@@ -43,7 +43,7 @@ app.use(helmet({
       scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:', 'https://avatars.githubusercontent.com', 'https://github.com'],
+      imgSrc: ["'self'", 'data:', 'https://avatars.githubusercontent.com', 'https://github.com', 'https://cdn.jsdelivr.net', 'https://leetcode.com', 'https://assets.leetcode.com'],
       connectSrc: ["'self'", 'https://api.github.com', 'https://leetcode.com', 'https://www.hackerrank.com'],
       frameSrc: ["'none'"],
       objectSrc: ["'none'"]
