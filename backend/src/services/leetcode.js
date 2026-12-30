@@ -82,15 +82,21 @@ async function getLeetCodeStats(username) {
       }
     } catch (_) { }
 
-    // Map into daily contributions array matching GitHub format (last 366 days)
-    const today = new Date();
+    // Map into daily contributions array matching GitHub format (last 366 days, pure UTC)
+    const dailyCounts = new Map();
+    Object.entries(submissionCalendar).forEach(([ts, rawCount]) => {
+      const ms = Number(ts) * 1000;
+      if (!Number.isFinite(ms)) return;
+      const dateStr = new Date(ms).toISOString().split('T')[0];
+      dailyCounts.set(dateStr, (dailyCounts.get(dateStr) || 0) + (Number(rawCount) || 0));
+    });
+
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     const contributions = [];
     for (let i = 365; i >= 0; i--) {
-      const d = new Date(today);
-      d.setDate(d.getDate() - i);
-      const dateStr = d.toISOString().split('T')[0];
-      const utcMidnight = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 1000);
-      const count = submissionCalendar[String(utcMidnight)] || 0;
+      const dateStr = new Date(todayUtc - i * 86400000).toISOString().split('T')[0];
+      const count = dailyCounts.get(dateStr) || 0;
       let level = 0;
       if (count > 0) {
         if (count >= 5) level = 4;

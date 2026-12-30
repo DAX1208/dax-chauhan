@@ -1,5 +1,5 @@
 /* =============================================================
-   Justus John — Maskottchen-Intro fuers Hero
+   Hero Mascot Intro Animation
    Ein kleines Linien-Maennchen laeuft beim ersten Laden von links
    nach rechts durch die Bildmitte; der Hero-Text erscheint Buchstabe
    fuer Buchstabe in seiner Spur. Augen schauen zur Maus/zum Finger

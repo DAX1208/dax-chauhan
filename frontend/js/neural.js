@@ -406,8 +406,8 @@
         for (let k = 0; k < done; k++) {
           const gx = vp[N - 1].x + (k + 1) * 13;
           ctx.globalAlpha = 0.55;
-          ctx.fillStyle = 'rgba(181,71,11,.28)';
-          ctx.strokeStyle = 'rgba(181,71,11,.55)';
+          ctx.fillStyle = 'rgba(37,99,235,.28)';
+          ctx.strokeStyle = 'rgba(37,99,235,.55)';
           roundRect(gx - 3.5, vp[0].y - 14, 7, 28, 2);
           ctx.fill(); ctx.stroke();
           ctx.globalAlpha = 1;
@@ -552,7 +552,7 @@
         const seqEnd = { x: vp[N - 1].x + (j + 1) * 13, y: vp[0].y };
         const lc = { x: (to.x + seqEnd.x) / 2, y: Math.max(to.y, seqEnd.y) + 56 };
         ctx.setLineDash([3, 5]);
-        ctx.strokeStyle = 'rgba(181,71,11,.35)';
+        ctx.strokeStyle = 'rgba(37,99,235,.35)';
         ctx.lineWidth = 1;
         strokeCurve((tt) => qBez(to, lc, seqEnd, tt), 0, 1);
         ctx.setLineDash([]);
@@ -763,8 +763,8 @@
       const t0 = EMB + 0.35 + i * ES;
       tl.to(chips[i], { x: () => G.matIn.x, y: () => G.matIn.y, scale: 0.45, opacity: 0,
         duration: 0.3, ease: 'power1.in' }, t0);
-      tl.fromTo(matRows[i], { backgroundColor: 'rgba(181,71,11,.2)' },
-        { backgroundColor: 'rgba(181,71,11,0)', duration: 0.35, immediateRender: false }, t0 + 0.2);
+      tl.fromTo(matRows[i], { backgroundColor: 'rgba(37,99,235,.2)' },
+        { backgroundColor: 'rgba(37,99,235,0)', duration: 0.35, immediateRender: false }, t0 + 0.2);
       tl.fromTo(vecs[i],
         { x: () => G.matOut.x, y: () => G.matOut.y, opacity: 0, scale: 0.5 },
         { x: () => G.vec[i].x, y: () => G.vec[i].y, opacity: 1, scale: 1,
@@ -811,7 +811,7 @@
       tl.fromTo(cst, { n: 0 }, { n: toks.length, duration: 0.34, ease: 'none', immediateRender: false,
         onUpdate: () => { fnEl.textContent = toks.slice(0, Math.round(cst.n)).join(''); } }, g + 0.42);
       tl.to(card, { opacity: 1, duration: 0.15 }, g + 0.78);
-      tl.fromTo(card, { borderColor: 'rgba(181,71,11,.6)' },
+      tl.fromTo(card, { borderColor: 'rgba(37,99,235,.6)' },
         { borderColor: 'rgba(22,21,19,.16)', duration: 0.3, immediateRender: false }, g + 0.78);
       tl.to(metas[j], { opacity: 1, y: 0, duration: 0.2 }, g + 0.8);
     });

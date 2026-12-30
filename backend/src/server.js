@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const dotenv = require('dotenv');
 
 dotenv.config();
@@ -14,8 +15,11 @@ const { getHackerRankStats } = require('./services/hackerrank');
 const { getCodeforcesStats } = require('./services/codeforces');
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 5000;
 const ADMIN_API_KEY = process.env.ADMIN_API_KEY || '';
+const USERNAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{0,38})$/;
+const isValidUsername = (u) => typeof u === 'string' && USERNAME_RE.test(u.trim());
 
 // ─── CORS ────────────────────────────────────────────────────────────────────
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5000')
@@ -40,16 +44,19 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net'],
-      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      fontSrc: ["'self'", 'data:'],
       imgSrc: ["'self'", 'data:', 'https://avatars.githubusercontent.com', 'https://github.com', 'https://cdn.jsdelivr.net', 'https://leetcode.com', 'https://assets.leetcode.com'],
-      connectSrc: ["'self'", 'https://api.github.com', 'https://leetcode.com', 'https://www.hackerrank.com'],
+      connectSrc: ["'self'", 'https://api.github.com', 'https://github-contributions-api.jogruber.de', 'https://leetcode-api-faisalshohag.vercel.app'],
+      frameAncestors: ["'none'"],
       frameSrc: ["'none'"],
-      objectSrc: ["'none'"]
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"]
     }
   },
-  crossOriginEmbedderPolicy: false // allow portfolio to load external images/fonts
+  crossOriginEmbedderPolicy: false // allow portfolio to load external images
 }));
 
 // ─── BODY PARSING ─────────────────────────────────────────────────────────────
@@ -97,7 +104,12 @@ function requireAdminKey(req, res, next) {
   if (!ADMIN_API_KEY) {
     return res.status(503).json({ success: false, error: 'Admin access is not configured on this server.' });
   }
-  if (!providedKey || providedKey !== ADMIN_API_KEY) {
+  if (typeof providedKey !== 'string') {
+    return res.status(401).json({ success: false, error: 'Unauthorized. Valid x-admin-key header required.' });
+  }
+  const a = Buffer.from(providedKey, 'utf8');
+  const b = Buffer.from(ADMIN_API_KEY, 'utf8');
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
     return res.status(401).json({ success: false, error: 'Unauthorized. Valid x-admin-key header required.' });
   }
   next();
@@ -114,8 +126,11 @@ app.get('/api/health', (req, res) => {
 
 // ─── SINGLE PLATFORM ENDPOINTS ───────────────────────────────────────────────
 app.get('/api/github/:username', async (req, res) => {
+  if (!isValidUsername(req.params.username)) {
+    return res.status(400).json({ success: false, error: 'Invalid GitHub username.' });
+  }
   try {
-    const data = await getGithubStats(req.params.username);
+    const data = await getGithubStats(req.params.username.trim());
     res.json({ success: true, data });
   } catch (err) {
     res.status(err.message.includes('not found') ? 404 : 500).json({
@@ -126,8 +141,11 @@ app.get('/api/github/:username', async (req, res) => {
 });
 
 app.get('/api/leetcode/:username', async (req, res) => {
+  if (!isValidUsername(req.params.username)) {
+    return res.status(400).json({ success: false, error: 'Invalid LeetCode username.' });
+  }
   try {
-    const data = await getLeetCodeStats(req.params.username);
+    const data = await getLeetCodeStats(req.params.username.trim());
     res.json({ success: true, data });
   } catch (err) {
     res.status(err.message.includes('not found') ? 404 : 500).json({
@@ -138,8 +156,11 @@ app.get('/api/leetcode/:username', async (req, res) => {
 });
 
 app.get('/api/hackerrank/:username', async (req, res) => {
+  if (!isValidUsername(req.params.username)) {
+    return res.status(400).json({ success: false, error: 'Invalid HackerRank username.' });
+  }
   try {
-    const data = await getHackerRankStats(req.params.username);
+    const data = await getHackerRankStats(req.params.username.trim());
     res.json({ success: true, data });
   } catch (err) {
     res.status(err.message.includes('not found') ? 404 : 500).json({
@@ -150,8 +171,11 @@ app.get('/api/hackerrank/:username', async (req, res) => {
 });
 
 app.get('/api/codeforces/:username', async (req, res) => {
+  if (!isValidUsername(req.params.username)) {
+    return res.status(400).json({ success: false, error: 'Invalid Codeforces handle.' });
+  }
   try {
-    const data = await getCodeforcesStats(req.params.username);
+    const data = await getCodeforcesStats(req.params.username.trim());
     res.json({ success: true, data });
   } catch (err) {
     res.status(err.message.includes('not found') ? 404 : 500).json({
@@ -163,29 +187,34 @@ app.get('/api/codeforces/:username', async (req, res) => {
 
 // ─── UNIFIED AGGREGATOR ENDPOINT ─────────────────────────────────────────────
 app.get('/api/stats/all', async (req, res) => {
-  const githubUser = req.query.github !== undefined ? req.query.github : (process.env.DEFAULT_GITHUB_USER || 'DAX1208');
-  const leetcodeUser = req.query.leetcode !== undefined ? req.query.leetcode : (process.env.DEFAULT_LEETCODE_USER || 'dax_1208');
-  const hackerrankUser = req.query.hackerrank !== undefined ? req.query.hackerrank : (process.env.DEFAULT_HACKERRANK_USER || '24IT007');
-  const codeforcesUser = req.query.codeforces !== undefined ? req.query.codeforces : (process.env.DEFAULT_CODEFORCES_USER || '');
+  const pickHandle = (val, fallback) => {
+    if (val === undefined) return fallback;
+    if (typeof val !== 'string') return '';
+    return val.trim();
+  };
+  const githubUser = pickHandle(req.query.github, process.env.DEFAULT_GITHUB_USER || 'DAX1208');
+  const leetcodeUser = pickHandle(req.query.leetcode, process.env.DEFAULT_LEETCODE_USER || 'dax_1208');
+  const hackerrankUser = pickHandle(req.query.hackerrank, process.env.DEFAULT_HACKERRANK_USER || '24IT007');
+  const codeforcesUser = pickHandle(req.query.codeforces, process.env.DEFAULT_CODEFORCES_USER || '');
 
   const promises = [];
   const platforms = [];
 
-  if (githubUser) {
+  if (githubUser && isValidUsername(githubUser)) {
     platforms.push('github');
-    promises.push(getGithubStats(githubUser).catch(err => ({ error: err.message })));
+    promises.push(getGithubStats(githubUser).catch(() => ({ error: 'Unable to fetch GitHub stats.' })));
   }
-  if (leetcodeUser) {
+  if (leetcodeUser && isValidUsername(leetcodeUser)) {
     platforms.push('leetcode');
-    promises.push(getLeetCodeStats(leetcodeUser).catch(err => ({ error: err.message })));
+    promises.push(getLeetCodeStats(leetcodeUser).catch(() => ({ error: 'Unable to fetch LeetCode stats.' })));
   }
-  if (hackerrankUser) {
+  if (hackerrankUser && isValidUsername(hackerrankUser)) {
     platforms.push('hackerrank');
-    promises.push(getHackerRankStats(hackerrankUser).catch(err => ({ error: err.message })));
+    promises.push(getHackerRankStats(hackerrankUser).catch(() => ({ error: 'Unable to fetch HackerRank stats.' })));
   }
-  if (codeforcesUser) {
+  if (codeforcesUser && isValidUsername(codeforcesUser)) {
     platforms.push('codeforces');
-    promises.push(getCodeforcesStats(codeforcesUser).catch(err => ({ error: err.message })));
+    promises.push(getCodeforcesStats(codeforcesUser).catch(() => ({ error: 'Unable to fetch Codeforces stats.' })));
   }
 
   const results = await Promise.all(promises);

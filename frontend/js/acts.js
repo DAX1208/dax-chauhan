@@ -75,6 +75,8 @@
         if ([1, 4, 8, 11, 14, 19, 21].includes(i)) c.className = 'on';
         grid.appendChild(c);
       }
+    }
+    if (grid && grid.children.length > 13) {
       hotCell = grid.children[13]; // diese Zelle füllt der Puls
     }
 
@@ -84,6 +86,9 @@
     gsap.set(plates, { xPercent: -50, yPercent: -50, rotationX: 56, y: (i) => COMPACT[i] });
     gsap.set(cos, { yPercent: -50, y: (i) => OPEN[i] });
     gsap.set(pulse, { xPercent: -50, yPercent: -50 });
+    gsap.set(caps, { opacity: 0 });
+    gsap.set(uis, { opacity: 0 });
+    if (uis[0]) gsap.set(uis[0], { opacity: 1 });
 
     if (reduced) {
       // statisches Schaubild: Explosion mit Beschriftung, Schlusszeile
@@ -140,26 +145,26 @@
     // E · die Oberfläche blättert durch: gleiche Schichten, andere App
     tl.addLabel('swap', T0 + 5.7);
     tl.to(uis[0], { opacity: 0, duration: 0.3 }, 'swap');
-    tl.fromTo(uis[1], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 'swap');
-    tl.fromTo(caps[0], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 'swap+=0.1');
+    tl.fromTo(uis[1], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 'swap+=0.2');
+    tl.fromTo(caps[0], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 'swap+=0.22');
     tl.addLabel('swap2', T0 + 6.6);
     tl.to(uis[1], { opacity: 0, duration: 0.3 }, 'swap2');
-    tl.fromTo(uis[2], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 'swap2');
+    tl.fromTo(uis[2], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 'swap2+=0.2');
     tl.to(caps[0], { opacity: 0, duration: 0.2 }, 'swap2');
-    tl.fromTo(caps[1], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 'swap2+=0.1');
+    tl.fromTo(caps[1], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 'swap2+=0.22');
 
     // E2 · dritter Flip: der offene Slot — der Rohbau für „Dein Projekt."
     tl.addLabel('swap3', T0 + 7.5);
     tl.to(uis[2], { opacity: 0, duration: 0.3 }, 'swap3');
-    tl.fromTo(uis[3], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 'swap3');
+    tl.fromTo(uis[3], { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 'swap3+=0.2');
     tl.to(caps[1], { opacity: 0, duration: 0.2 }, 'swap3');
-    tl.fromTo(caps[2], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 'swap3+=0.1');
+    tl.fromTo(caps[2], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 'swap3+=0.22');
 
     // F · Schlusszeile, der Akt endet auf dem Rohbau: die nächste
     // der tausend Anwendungen ist deine
     tl.addLabel('fin', T0 + 8.4);
     tl.to(caps[2], { opacity: 0, duration: 0.2 }, 'fin');
-    tl.fromTo(caps[3], { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 'fin+=0.1');
+    tl.fromTo(caps[3], { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 'fin+=0.22');
     tl.to({}, { duration: 0.7 });
   });
 
@@ -197,6 +202,7 @@
     // die GSAP beim Animieren von yPercent nicht sauber überschreiben kann)
     gsap.set(push, { yPercent: -170 });
     gsap.set(pscan, { yPercent: 105 });
+    gsap.set([pmap, phome], { opacity: 0 });
 
     if (reduced) {
       // statisches Datenblatt: Handy frontal, App + Push sichtbar, Callouts an
@@ -254,8 +260,8 @@
     tl.fromTo(cos[3], { opacity: 0, x: 12 }, { opacity: 0.9, x: 0, duration: 0.3, immediateRender: false }, P4);
     tl.to(pmap, { opacity: 1, duration: 0.4 }, P4 + 0.1);
     tl.fromTo(pin, { scale: 0, y: -26 }, { scale: 1, y: 0, duration: 0.45, ease: 'back.out(2.2)', immediateRender: false }, P4 + 0.35);
-    tl.fromTo(pin, { boxShadow: '0 0 0 2em rgba(22,21,19,.15), 0 0 0 0em rgba(181,71,11,.35)' },
-      { boxShadow: '0 0 0 2em rgba(22,21,19,.15), 0 0 0 16em rgba(181,71,11,0)', duration: 0.5, immediateRender: false }, P4 + 0.75);
+    tl.fromTo(pin, { boxShadow: '0 0 0 2em rgba(15,23,42,.15), 0 0 0 0em rgba(37,99,235,.35)' },
+      { boxShadow: '0 0 0 2em rgba(15,23,42,.15), 0 0 0 16em rgba(37,99,235,0)', duration: 0.5, immediateRender: false }, P4 + 0.75);
 
     // F · Finale: Homescreen, die App zieht beim Kunden ein
     const P5 = T0 + 6.4;
@@ -270,9 +276,9 @@
   });
 
 
-  /* ============ FINALE / KONTAKT ============
-     Der Besucher tippt „Hey Justus, …", ein Senden-Button erscheint, dann öffnet
-     sich ein Formular mit der Nachricht bereits eingetragen (weiter editierbar). */
+  /* ============ FINALE / CONTACT ============
+     Visitor types "Hey Dax, …", a Send button appears, then the
+     contact form opens with the message pre-filled. */
   /* ============ ZÜNDSCHNUR · „Der nächste Schritt" ============
      Die Schnur erscheint, sobald das Finale im Bild ist. Ziehen (oder
      Tippen) lässt den Funken die Schnur hochlaufen und öffnet die
@@ -366,7 +372,7 @@
     const done = $('#cdone', section);
     if (!input || !form) return;
 
-    // Ziel-Postfach: kontakt@justus-john.com — der Versand wird nach dem
+    // Destination inbox handled by /api/contact (Resend in prod, local file in dev)
     // Deploy über Netlify-Forms zugestellt (Empfänger im Netlify-Dashboard
     // konfiguriert), NICHT mehr über das E-Mail-Programm des Besuchers.
 
@@ -441,13 +447,6 @@
         submitBtn.textContent = 'Sending…';
       }
 
-      // Safe local recording in backend database / file
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name || 'Visitor', email, message })
-      }).catch(() => {});
-
       const gmailSubject = encodeURIComponent(`Portfolio Inquiry from ${name || 'Visitor'}`);
       const gmailBody = encodeURIComponent(`${message}\n\nFrom: ${name || 'Visitor'} (${email})`);
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=dev312770@gmail.com&su=${gmailSubject}&body=${gmailBody}`;
@@ -456,44 +455,46 @@
       if (doneGmail) doneGmail.href = gmailUrl;
       if (doneMailto) doneMailto.href = mailtoUrl;
 
-      const payload = {
-        name: name || 'Visitor',
-        email: email,
-        message: message,
-        _subject: `New Portfolio Message from ${name || email}`,
-        _captcha: 'false',
-        _template: 'table'
-      };
+      const apiBase = (window.location.protocol === 'file:' || window.location.hostname === '')
+        ? 'http://localhost:5000/api'
+        : '/api';
+
+      let errEl = $('#cformError', form);
+      if (errEl) errEl.hidden = true;
 
       try {
-        const res = await fetch('https://formsubmit.co/ajax/dev312770@gmail.com', {
+        const res = await fetch(`${apiBase}/contact`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name || 'Visitor', email, message })
         });
 
         const json = await res.json().catch(() => ({}));
-        form.hidden = true;
-        done.hidden = false;
-
-        if (json.success === 'true' || json.success === true) {
-          if (doneTitle) doneTitle.textContent = 'Message Sent Successfully!';
-          if (doneSub) doneSub.textContent = "Your message has been delivered to Dax's inbox. I'll get back to you promptly via email.";
-        } else if (json.message && json.message.includes('Activation')) {
-          if (doneTitle) doneTitle.textContent = 'Message Saved & Pending Activation';
-          if (doneSub) doneSub.textContent = "Your message is recorded! FormSubmit just sent an activation link to dev312770@gmail.com. You can also click 'Open in Gmail' below to send right now directly.";
-        } else {
-          if (doneTitle) doneTitle.textContent = 'Message Recorded!';
-          if (doneSub) doneSub.textContent = "Your message has been safely recorded. You can also send directly via Gmail below.";
+        if (!res.ok || !json.success) {
+          if (res.status >= 400 && res.status < 500 && json.error) {
+            if (!errEl) {
+              errEl = document.createElement('p');
+              errEl.id = 'cformError';
+              errEl.setAttribute('role', 'alert');
+              errEl.style.cssText = 'color:#dc2626;font-size:13px;margin:10px 0 0;text-align:center;';
+              form.appendChild(errEl);
+            }
+            errEl.textContent = json.error;
+            errEl.hidden = false;
+            return;
+          }
+          throw new Error('service_unavailable');
         }
-      } catch (err) {
+
         form.hidden = true;
         done.hidden = false;
-        if (doneTitle) doneTitle.textContent = 'Message Saved!';
-        if (doneSub) doneSub.textContent = 'Your message is saved locally. You can also send directly using Gmail below:';
+        if (doneTitle) doneTitle.textContent = 'Message Sent Successfully!';
+        if (doneSub) doneSub.textContent = json.message || "Your message has been delivered to Dax. You can also open Gmail or your Mail app below.";
+      } catch (_) {
+        form.hidden = true;
+        done.hidden = false;
+        if (doneTitle) doneTitle.textContent = 'Ready to Send via Email';
+        if (doneSub) doneSub.textContent = 'Direct delivery is currently unavailable. Click below to send your message via Gmail or your Mail app:';
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;

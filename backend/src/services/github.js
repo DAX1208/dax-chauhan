@@ -57,17 +57,62 @@ async function getGithubStats(username) {
 
     let contributions = null;
     let totalContributions = 0;
-    try {
-      const contribRes = await axios.get(
-        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
-        { timeout: 6000 }
-      );
-      if (contribRes.data && contribRes.data.contributions) {
-        contributions = contribRes.data.contributions;
-        totalContributions = contribRes.data.total?.lastYear || 0;
+
+    // Use GitHub GraphQL when GITHUB_TOKEN is set so total & calendar match GitHub exactly (incl. private contributions)
+    if (process.env.GITHUB_TOKEN) {
+      try {
+        const gqlRes = await axios.post(
+          'https://api.github.com/graphql',
+          {
+            query: `query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks {
+                      contributionDays { date contributionCount contributionLevel }
+                    }
+                  }
+                }
+              }
+            }`,
+            variables: { login: username }
+          },
+          {
+            headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'User-Agent': 'Portfolio-Stats-Fetcher' },
+            timeout: 8000
+          }
+        );
+        const cal = gqlRes.data?.data?.user?.contributionsCollection?.contributionCalendar;
+        if (cal?.weeks) {
+          const levelMap = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+          contributions = cal.weeks.flatMap((w) =>
+            w.contributionDays.map((d) => ({
+              date: d.date,
+              count: d.contributionCount,
+              level: levelMap[d.contributionLevel] ?? 0
+            }))
+          );
+          totalContributions = cal.totalContributions ?? 0;
+        }
+      } catch (gErr) {
+        console.warn(`[GitHub] GraphQL contributions fetch error for ${username}:`, gErr.message);
       }
-    } catch (cErr) {
-      console.warn(`[GitHub] Contributions fetch error for ${username}:`, cErr.message);
+    }
+
+    if (!contributions) {
+      try {
+        const contribRes = await axios.get(
+          `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
+          { timeout: 6000 }
+        );
+        if (contribRes.data && contribRes.data.contributions) {
+          contributions = contribRes.data.contributions;
+          totalContributions = contribRes.data.total?.lastYear ?? contributions.reduce((s, d) => s + (d.count || 0), 0);
+        }
+      } catch (cErr) {
+        console.warn(`[GitHub] Contributions fetch error for ${username}:`, cErr.message);
+      }
     }
 
     const result = {

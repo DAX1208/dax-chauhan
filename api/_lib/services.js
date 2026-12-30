@@ -1,7 +1,13 @@
 const axios = require('axios');
 
-// Simple in-memory cache (per serverless invocation lifetime)
+// Simple bounded in-memory cache (per serverless invocation lifetime)
 const _cache = new Map();
+const MAX_CACHE_ENTRIES = 200;
+const USERNAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{0,38})$/;
+
+function isValidUsername(username) {
+  return typeof username === 'string' && USERNAME_RE.test(username.trim());
+}
 
 function getCached(key) {
   const entry = _cache.get(key);
@@ -11,12 +17,23 @@ function getCached(key) {
 }
 
 function setCached(key, data, ttlSeconds = 300) {
+  if (_cache.size >= MAX_CACHE_ENTRIES) {
+    const now = Date.now();
+    for (const [k, v] of _cache.entries()) {
+      if (now > v.expires) _cache.delete(k);
+    }
+    if (_cache.size >= MAX_CACHE_ENTRIES) {
+      const oldestKey = _cache.keys().next().value;
+      if (oldestKey !== undefined) _cache.delete(oldestKey);
+    }
+  }
   _cache.set(key, { data, expires: Date.now() + ttlSeconds * 1000 });
 }
 
 async function getGithubStats(username) {
-  if (!username) throw new Error('GitHub username is required');
-  const cacheKey = `github_${username.toLowerCase()}`;
+  if (!isValidUsername(username)) throw new Error('Invalid GitHub username');
+  const cleanUser = username.trim();
+  const cacheKey = `github_${cleanUser.toLowerCase()}`;
   const cached = getCached(cacheKey);
   if (cached) return cached;
 
@@ -26,8 +43,8 @@ async function getGithubStats(username) {
   }
 
   const [userRes, reposRes] = await Promise.all([
-    axios.get(`https://api.github.com/users/${encodeURIComponent(username)}`, { headers }),
-    axios.get(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`, { headers })
+    axios.get(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`, { headers, timeout: 8000 }),
+    axios.get(`https://api.github.com/users/${encodeURIComponent(cleanUser)}/repos?per_page=100&sort=updated`, { headers, timeout: 8000 })
   ]);
 
   const user = userRes.data;
@@ -61,16 +78,59 @@ async function getGithubStats(username) {
     }));
 
   let contributions = null, totalContributions = 0;
-  try {
-    const contribRes = await axios.get(
-      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
-      { timeout: 6000 }
-    );
-    if (contribRes.data?.contributions) {
-      contributions = contribRes.data.contributions;
-      totalContributions = contribRes.data.total?.lastYear || 0;
-    }
-  } catch (_) {}
+
+  // Use GitHub GraphQL when GITHUB_TOKEN is set so total & calendar match GitHub exactly (incl. private contributions)
+  if (process.env.GITHUB_TOKEN) {
+    try {
+      const gqlRes = await axios.post(
+        'https://api.github.com/graphql',
+        {
+          query: `query($login: String!) {
+            user(login: $login) {
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays { date contributionCount contributionLevel }
+                  }
+                }
+              }
+            }
+          }`,
+          variables: { login: username }
+        },
+        {
+          headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'User-Agent': 'Portfolio-Stats-Fetcher' },
+          timeout: 8000
+        }
+      );
+      const cal = gqlRes.data?.data?.user?.contributionsCollection?.contributionCalendar;
+      if (cal?.weeks) {
+        const levelMap = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+        contributions = cal.weeks.flatMap((w) =>
+          w.contributionDays.map((d) => ({
+            date: d.date,
+            count: d.contributionCount,
+            level: levelMap[d.contributionLevel] ?? 0
+          }))
+        );
+        totalContributions = cal.totalContributions ?? 0;
+      }
+    } catch (_) {}
+  }
+
+  if (!contributions) {
+    try {
+      const contribRes = await axios.get(
+        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
+        { timeout: 6000 }
+      );
+      if (contribRes.data?.contributions) {
+        contributions = contribRes.data.contributions;
+        totalContributions = contribRes.data.total?.lastYear ?? contributions.reduce((s, d) => s + (d.count || 0), 0);
+      }
+    } catch (_) {}
+  }
 
   const result = {
     platform: 'GitHub', username: user.login, name: user.name || user.login,
@@ -85,8 +145,9 @@ async function getGithubStats(username) {
 }
 
 async function getLeetCodeStats(username) {
-  if (!username) throw new Error('LeetCode username is required');
-  const cacheKey = `leetcode_${username.toLowerCase()}`;
+  if (!isValidUsername(username)) throw new Error('Invalid LeetCode username');
+  const cleanUser = username.trim();
+  const cacheKey = `leetcode_${cleanUser.toLowerCase()}`;
   const cached = getCached(cacheKey);
   if (cached) return cached;
 
@@ -120,14 +181,20 @@ async function getLeetCodeStats(username) {
   let submissionCalendar = {};
   try { if (matchedUser.submissionCalendar) submissionCalendar = JSON.parse(matchedUser.submissionCalendar); } catch (_) {}
 
-  const today = new Date();
+  const dailyCounts = new Map();
+  Object.entries(submissionCalendar).forEach(([ts, rawCount]) => {
+    const ms = Number(ts) * 1000;
+    if (!Number.isFinite(ms)) return;
+    const dateStr = new Date(ms).toISOString().split('T')[0];
+    dailyCounts.set(dateStr, (dailyCounts.get(dateStr) || 0) + (Number(rawCount) || 0));
+  });
+
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const contributions = [];
   for (let i = 365; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
-    const utcMidnight = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 1000);
-    const count = submissionCalendar[String(utcMidnight)] || 0;
+    const dateStr = new Date(todayUtc - i * 86400000).toISOString().split('T')[0];
+    const count = dailyCounts.get(dateStr) || 0;
     let level = 0;
     if (count >= 5) level = 4; else if (count >= 3) level = 3; else if (count >= 2) level = 2; else if (count > 0) level = 1;
     contributions.push({ date: dateStr, count, level });
@@ -160,8 +227,9 @@ async function getLeetCodeStats(username) {
 }
 
 async function getHackerRankStats(username) {
-  if (!username) throw new Error('HackerRank username is required');
-  const cacheKey = `hackerrank_${username.toLowerCase()}`;
+  if (!isValidUsername(username)) throw new Error('Invalid HackerRank username');
+  const cleanUser = username.trim();
+  const cacheKey = `hackerrank_${cleanUser.toLowerCase()}`;
   const cached = getCached(cacheKey);
   if (cached) return cached;
 
@@ -200,4 +268,4 @@ function sanitize(str) {
     .trim();
 }
 
-module.exports = { getGithubStats, getLeetCodeStats, getHackerRankStats, sanitize };
+module.exports = { getGithubStats, getLeetCodeStats, getHackerRankStats, sanitize, isValidUsername };

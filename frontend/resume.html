@@ -6,15 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dax Chauhan – Resume</title>
   <meta name="description"
-    content="Resume of Dax Chauhan – Full-Stack Developer & AI Solutions Engineer. Charusat University – CSPIT.">
+    content="Resume of Dax Chauhan – B.Tech IT Student, Full-Stack Developer, AI Automation & Cybersecurity. CHARUSAT University – CSPIT.">
   <link rel="icon" type="image/png" href="./assets/favicon-round.png">
 
   <style>
-    /* ==========================================================================
-       LaTeX / Harvard Jake's Resume Format
-       Pixel-perfect replica of the reference design with high-fidelity print styles
-       ========================================================================== */
-
     *,
     *::before,
     *::after {
@@ -24,20 +19,21 @@
     }
 
     :root {
-      --font-serif: 'Times New Roman', Times, 'TeX Gyre Termes', 'Computer Modern Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Calibri, Roboto, Helvetica, Arial, sans-serif;
       --page-bg: #4a4d50;
       --sheet-bg: #ffffff;
-      --text-color: #000000;
-      --border-color: #000000;
-      --link-color: #000000;
+      --text-color: #111827;
+      --muted-color: #374151;
+      --border-color: #cbd5e1;
+      --link-color: #1f2937;
     }
 
     body {
-      font-family: var(--font-serif);
+      font-family: var(--font-sans);
       background-color: var(--page-bg);
       color: var(--text-color);
-      line-height: 1.35;
-      font-size: 10pt;
+      line-height: 1.4;
+      font-size: 9.6pt;
       padding: 24px 16px 48px 16px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -50,11 +46,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
     }
 
+    .top-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .top-btn {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -86,7 +90,7 @@
       background: #1d4ed8;
     }
 
-    /* Sheet: Standard 8.5 x 11 in (Letter) / A4 Page */
+    /* Sheet: Standard 8.5 x 11 in (Letter) Page */
     .resume-sheet {
       width: 100%;
       max-width: 8.5in;
@@ -94,12 +98,11 @@
       margin: 0 auto;
       background: var(--sheet-bg);
       color: var(--text-color);
-      padding: 0.5in 0.65in;
+      padding: 0.48in 0.6in;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       position: relative;
     }
 
-    /* Links */
     a {
       color: var(--link-color);
       text-decoration: none;
@@ -112,20 +115,22 @@
     /* Header */
     .header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .header__name {
-      font-size: 24pt;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      margin-bottom: 3px;
+      font-size: 22pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
       line-height: 1.1;
+      color: #000000;
     }
 
     .header__contacts {
-      font-size: 9.8pt;
-      color: #000000;
+      font-size: 9.4pt;
+      color: #4b5563;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -136,109 +141,109 @@
 
     .header__contacts span,
     .header__contacts a {
-      color: #000000;
+      color: #374151;
     }
 
     .header__sep {
-      margin: 0 6px;
-      color: #000000;
+      margin: 0 7px;
+      color: #6b7280;
       user-select: none;
     }
 
     /* Section Headings */
     .section {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .section__title {
-      font-size: 10.5pt;
-      font-weight: 700;
+      font-size: 9.8pt;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 2px;
-      padding-bottom: 1px;
-      border-bottom: 1px solid var(--border-color);
+      letter-spacing: 0.04em;
+      color: #000000;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1.25px solid var(--border-color);
     }
 
-    /* Entry Headers: Two Column layout */
+    /* Entries */
     .entry {
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .entry:last-child {
       margin-bottom: 0;
     }
 
-    .entry__row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      width: 100%;
-      font-size: 10pt;
-    }
-
     .entry__title {
-      font-weight: 700;
-    }
-
-    .entry__right {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .entry__sub {
-      font-style: italic;
       font-size: 9.6pt;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.35;
     }
 
-    /* Lists and Bullet Points */
+    .entry__tech {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted-color);
+    }
+
+    .entry__meta {
+      font-size: 9.3pt;
+      color: var(--text-color);
+      line-height: 1.38;
+      margin-top: 2px;
+    }
+
+    /* Lists */
     .bullet-list {
       list-style-type: disc;
-      padding-left: 17px;
-      margin-top: 2px;
-      margin-bottom: 3px;
+      padding-left: 16px;
+      margin-top: 3px;
     }
 
     .bullet-list li {
-      font-size: 9.4pt;
-      line-height: 1.34;
+      font-size: 9.2pt;
+      line-height: 1.38;
       margin-bottom: 2px;
-      text-align: justify;
+      color: #1f2937;
     }
 
     .bullet-list li:last-child {
       margin-bottom: 0;
     }
 
-    /* Technical Skills Line layout */
-    .skills-block {
-      font-size: 9.6pt;
-      line-height: 1.42;
+    /* Key-value lines (Skills, Learning & Activities) */
+    .info-block {
+      font-size: 9.2pt;
+      line-height: 1.48;
     }
 
-    .skill-line {
+    .info-line {
       margin-bottom: 2px;
+      color: #1f2937;
     }
 
-    .skill-line:last-child {
+    .info-line:last-child {
       margin-bottom: 0;
     }
 
-    .skill-label {
+    .info-label {
       font-weight: 700;
+      color: #000000;
     }
 
     /* Print Styles: Exact 1-page output */
     @media print {
       @page {
         size: letter portrait;
-        margin: 0.45in 0.55in;
+        margin: 0.42in 0.5in;
       }
 
       body {
         background: transparent !important;
         padding: 0 !important;
-        font-size: 9.5pt;
+        font-size: 9.2pt;
         color: #000000 !important;
       }
 
@@ -255,16 +260,11 @@
       }
 
       .section {
-        margin-bottom: 8px !important;
+        margin-bottom: 10px !important;
       }
 
       .entry {
         margin-bottom: 6px !important;
-      }
-
-      .bullet-list li {
-        font-size: 9.2pt !important;
-        line-height: 1.3 !important;
       }
 
       a {
@@ -285,14 +285,24 @@
       </svg>
       Back to Portfolio
     </a>
-    <button onclick="window.print()" class="top-btn top-btn--primary">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="6 9 6 2 18 2 18 9"></polyline>
-        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-        <rect x="6" y="14" width="12" height="8"></rect>
-      </svg>
-      Print / Save as PDF
-    </button>
+    <div class="top-bar__right">
+      <a href="./assets/dax-chauhan-resume.pdf" download="DAX CHAUHAN.pdf" class="top-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download PDF
+      </a>
+      <button onclick="window.print()" class="top-btn top-btn--primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save as PDF
+      </button>
+    </div>
   </div>
 
   <!-- Main Sheet Container -->
@@ -318,41 +328,48 @@
     <section class="section">
       <h2 class="section__title">Education</h2>
       <div class="entry">
-        <div class="entry__row">
-          <div class="entry__title">Charusat University – CSPIT</div>
-          <div class="entry__right">Anand, Gujarat</div>
-        </div>
-        <div class="entry__row">
-          <div class="entry__sub">B.Tech Information Technology | CGPA: 7.04/10</div>
-          <div class="entry__right entry__sub">2024 – 2028</div>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>Relevant Coursework:</strong> DBMS, OOPs, Algorithm Analysis, Mathematics for ML, Computer
-            Networks, Software Engineering, Operating Systems</li>
-        </ul>
+        <div class="entry__title">CHARUSAT University – CSPIT, Anand, Gujarat</div>
+        <div class="entry__meta">B.Tech in Information Technology | 2024–2028 | CGPA: 7.04/10</div>
+        <div class="entry__meta">Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks, Software Engineering, Machine Learning</div>
       </div>
     </section>
 
     <!-- ==================== TECHNICAL SKILLS ==================== -->
     <section class="section">
       <h2 class="section__title">Technical Skills</h2>
-      <div class="skills-block">
-        <div class="skill-line">
-          <span class="skill-label">Languages:</span> Python, C++, Java, JavaScript, TypeScript, C, HTML/CSS
+      <div class="info-block">
+        <div class="info-line">
+          <span class="info-label">Programming:</span> Python, C++, Java, JavaScript, TypeScript, C
         </div>
-        <div class="skill-line">
-          <span class="skill-label">Frameworks:</span> Node.js, Express.js, React, FastAPI, Three.js, GSAP
+        <div class="info-line">
+          <span class="info-label">Web &amp; APIs:</span> React, Node.js, Express.js, FastAPI, Flask, HTML/CSS, REST APIs, Three.js
         </div>
-        <div class="skill-line">
-          <span class="skill-label">AI & Automation:</span> n8n Workflows, Python Scripting ,
+        <div class="info-line">
+          <span class="info-label">Databases:</span> MongoDB, MySQL, SQLite, SQL
         </div>
-        <div class="skill-line">
-          <span class="skill-label">Cloud & Tools:</span> Atlas, Git, GitHub, Docker, Postman, Linux, Kali Linux, VS
-          Code
+        <div class="info-line">
+          <span class="info-label">Data Engineering:</span> Apache Spark (PySpark), Kafka, Hadoop, Pandas, NumPy
         </div>
-        <div class="skill-line">
-          <span class="skill-label">Databases:</span> MongoDB, MySQL, SQL
+        <div class="info-line">
+          <span class="info-label">AI &amp; Automation:</span> n8n, Groq API, LLM integration, webhooks
         </div>
+        <div class="info-line">
+          <span class="info-label">DevOps &amp; Geospatial:</span> Git, GitHub, Docker, Linux, Postman, QGIS, Leaflet
+        </div>
+        <div class="info-line">
+          <span class="info-label">Cybersecurity:</span> Nmap, Wireshark, OpenVAS, DVWA, secure coding
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERNSHIP EXPERIENCE ==================== -->
+    <section class="section">
+      <h2 class="section__title">Internship Experience</h2>
+      <div class="entry">
+        <div class="entry__title">CodeAlpha | Cybersecurity Intern</div>
+        <ul class="bullet-list">
+          <li>Reviewed authentication code for common security weaknesses and documented remediation techniques through the CyberGuard project.</li>
+        </ul>
       </div>
     </section>
 
@@ -360,72 +377,46 @@
     <section class="section">
       <h2 class="section__title">Projects</h2>
 
-      <!-- CampusNav -->
       <div class="entry">
-        <div class="entry__row">
-          <div class="entry__title">CampusNav | <span style="font-weight:400; font-style:italic;">TypeScript, React,
-              Node.js, Express.js, Leaflet, Vite</span></div>
-          <div class="entry__right entry__sub">Jan. 2026 – Present</div>
-        </div>
+        <div class="entry__title">CampusNav | <span class="entry__tech">TypeScript, React, Node.js, Express.js, Leaflet, QGIS</span></div>
         <ul class="bullet-list">
-          <li>Architected an interactive campus navigation and facility directory platform tailored for <strong>CHARUSAT
-              University</strong> campus visitors, faculty, and 8,000+ students</li>
-          <li>Engineered an intuitive spatial search and routing pipeline to locate university departments, academic
-            blocks, labs, and student amenities in real-time</li>
-          <li>Designed a modular, decoupled frontend architecture with TypeScript, minimizing bundle footprint and
-            ensuring sub-second route rendering across mobile and desktop</li>
-          <li>Impact: Streamlined university orientation workflows by replacing static PDF campus maps with interactive
-            GPS-aligned directional wayfinding</li>
+          <li>Developed an interactive campus navigation and facility directory with spatial search and routing for academic blocks, labs and amenities.</li>
+          <li>Implemented REST API and authentication workflows, and built a Docker image for the backend.</li>
         </ul>
       </div>
 
-      <!-- W-Automation -->
       <div class="entry">
-        <div class="entry__row">
-          <div class="entry__title">W-Automation | <span style="font-weight:400; font-style:italic;">Python, Groq LLM, n8n, Webhooks, WhatsApp Cloud API, SQLite</span></div>
-          <div class="entry__right entry__sub">Jan. 2026 – Feb. 2026</div>
-        </div>
+        <div class="entry__title">W-Automation | <span class="entry__tech">Python, Groq, n8n, WhatsApp Cloud API, SQLite</span></div>
         <ul class="bullet-list">
-          <li>Architected an autonomous conversational agent handling real-time customer messaging workflows with persistent session context memory</li>
-          <li>Integrated ultra-low latency Groq Llama inference models via automated n8n pipelines, reducing automated inquiry response latency to <strong>&lt;800ms</strong></li>
-          <li>Built webhook listeners and fallback handling to classify incoming intent, automate routine business FAQs, and escalate complex queries without manual intervention</li>
+          <li>Built a conversational automation workflow with persistent session context, webhook-based messaging and LLM-powered intent classification.</li>
+          <li>Implemented fallback handling for complex queries and routine FAQ automation.</li>
         </ul>
       </div>
 
-      <!-- Chess AI -->
       <div class="entry">
-        <div class="entry__row">
-          <div class="entry__title">Chess AI | <span style="font-weight:400; font-style:italic;">JavaScript, Node.js, Express.js, n8n, Webhooks, HTML/CSS</span></div>
-          <div class="entry__right entry__sub">Dec. 2025 – Jan. 2026</div>
-        </div>
+        <div class="entry__title">Chess AI | <span class="entry__tech">JavaScript, Node.js, Express.js, n8n</span></div>
         <ul class="bullet-list">
-          <li>Architected a browser-based conversational chess AI platform integrating an interactive chessboard interface with an automated <strong>n8n workflow backend</strong></li>
-          <li>Engineered a custom Node.js/Express proxy server resolving cross-origin (CORS) constraints and forwarding live game states via secure webhooks</li>
-          <li>Implemented contextual chat assistance and move recommendation heuristics, evaluating board positions and delivering tactical advice in real-time</li>
+          <li>Built a browser-based chess assistant with an interactive board, contextual chat and move recommendations.</li>
+          <li>Implemented an Express proxy to handle CORS and forward game states to n8n webhooks.</li>
         </ul>
       </div>
 
-      <!-- Nova -->
       <div class="entry">
-        <div class="entry__row">
-          <div class="entry__title">Nova – Desktop AI Assistant | <span style="font-weight:400; font-style:italic;">Python, SpeechRecognition, Pyttsx3, Groq LLM, OS Automation</span></div>
-          <div class="entry__right entry__sub">Oct. 2025 – Nov. 2025</div>
-        </div>
+        <div class="entry__title">CyberGuard – Secure Coding Review | <span class="entry__tech">Python, Flask, SQLite, bcrypt</span></div>
         <ul class="bullet-list">
-          <li>Architected an intelligent voice-controlled desktop assistant executing hands-free system operations, application management, and web navigation</li>
-          <li>Engineered a real-time speech pipeline combining Python <strong>SpeechRecognition</strong> for voice transcription and <strong>Pyttsx3</strong> for low-latency audio synthesis</li>
-          <li>Integrated <strong>Groq LLM API</strong> for intent classification, query resolution, and automated desktop task execution with sub-second response times</li>
+          <li>Built vulnerable and hardened login implementations to demonstrate SQL injection prevention, password hashing and secure secret management.</li>
         </ul>
       </div>
     </section>
 
-    <!-- ==================== PROBLEM SOLVING ==================== -->
+    <!-- ==================== TECHNICAL LEARNING & ACTIVITIES ==================== -->
     <section class="section">
-      <h2 class="section__title">Problem Solving</h2>
-      <div class="skills-block">
-        <div class="skill-line">
-          <strong>LeetCode:</strong> 180+ problems solved | Data Structures & Algorithms (LeetCode, GFG, Striver SDE Sheet)
-        </div>
+      <h2 class="section__title">Technical Learning &amp; Activities</h2>
+      <div class="info-block">
+        <div class="info-line">Hackathon: IBM BOB AI Innovation Hackathon</div>
+        <div class="info-line">AI learning: Introduction to Generative AI Learning Path; Gemini for Google Workspace</div>
+        <div class="info-line">Security learning: Ethical Hacker; Cybersecurity; Hacking and Hardening: Web Vulnerabilities and WAF</div>
+        <div class="info-line">Systems &amp; networking: Introduction to Operating System; IPv6 Deployment &amp; Future Research</div>
       </div>
     </section>
 

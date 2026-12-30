@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0024)https://justus-john.com/ -->
 <html lang="en" class="js lenis" data-hero-booted="1">
 
 <head>
@@ -8,6 +7,7 @@
   <!-- KEIN viewport-fit=cover: damit rendert iOS die Seite nicht unter die
        Statusleiste — die färbte sich sonst am orangen Scroll-Fortschritts-
        balken (ganz oben in der Seite) ein. Safe-Area-Werte nutzt nichts. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dax Chauhan · Full-Stack Developer &amp; AI Solutions</title>
   <meta name="description"
     content="Dax Chauhan builds high-performance web platforms, intelligent AI automations, and resilient software. Based in Nadiad, Gujarat, India.">
@@ -22,7 +22,7 @@
   <meta property="og:description"
     content="Dax Chauhan translates complex ideas into robust software, scalable web platforms, and AI workflows. Based in Nadiad, Gujarat, India.">
   <meta property="og:url" content="https://github.com/DAX1208">
-  <meta property="og:image" content="./assets/og-de.png">
+  <meta property="og:image" content="./assets/dax-portrait.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Dax Chauhan: Full-Stack Developer &amp; AI Solutions Engineer">
@@ -80,20 +80,11 @@
     <span class="scrollhint__line"></span>
   </div>
 
-  <!-- Sprachbanner: erscheint nur für englischsprachige Browser ohne
-       gemerkte Wahl (buildLangbar in main.js) — ersetzt die frühere
-       Auto-Umleitung, die Google/Bing als Duplikat-Signal lasen -->
-  <div class="langbar" id="langbar" hidden="">
-    <span class="langbar__txt" lang="en">This site is available in English.</span>
-    <a class="langbar__go" id="langbarGo" lang="en" href="#" hreflang="en">Switch →</a>
-    <button class="langbar__close" id="langbarClose" type="button" aria-label="Dismiss">×</button>
-  </div>
-
   <!-- Zündschnur „Der nächste Schritt": hängt dezent am rechten Rand,
        sobald das Finale im Bild ist. Ziehen zündet den Funken, der die
        Story als Overlay öffnet (buildFuse in acts.js). Text liegt im
        HTML — Suchmaschinen lesen ihn unabhängig vom Overlay. -->
-  <div class="fuse is-on" id="fuse">
+  <div class="fuse" id="fuse">
     <button class="fuse__pull" id="fusePull" type="button" aria-haspopup="dialog" aria-controls="stepOverlay"
       aria-label="The next step – opening the story">
       <span class="fuse__cord" aria-hidden="true"><span class="fuse__spark"></span></span>
@@ -138,7 +129,7 @@
       <span class="mainnav__crumb has" id="navcrumb" aria-hidden="true">Portfolio</span>
 
       <div class="mainnav__right">
-        <a class="mainnav__cta mainnav__resume-btn" href="resume.html" target="_blank"
+        <a class="mainnav__cta mainnav__resume-btn" href="resume.html" target="_blank" rel="noopener noreferrer"
           style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);padding:6px 14px;border-radius:8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;">Resume
           ↗</a>
         <button class="mainnav__menu" id="navToggle" type="button" aria-expanded="false"
@@ -148,21 +139,44 @@
     </div>
   </header>
 
-  <!-- Vollbild-Menü — die Seitenhierarchie als Dateibaum -->
+  <!-- Fullscreen Navigation Menu -->
   <div class="navmenu" id="navMenu" aria-label="menu">
-    <nav class="navmenu__tree" aria-label="pages">
-      <span class="navmenu__dir">Navigation</span>
-      <a class="navmenu__child" href="#akt4"><span class="navmenu__ln" aria-hidden="true">01</span>Software
-        solutions</a>
-      <a class="navmenu__child" href="#akt3"><span class="navmenu__ln" aria-hidden="true">02</span>AI solutions</a>
-      <a class="navmenu__child" href="#techstack"><span class="navmenu__ln" aria-hidden="true">03</span>Tech Stack</a>
-      <a class="navmenu__child" href="#akt5"><span class="navmenu__ln" aria-hidden="true">04</span>App &amp; Web
-        Development</a>
-      <a class="navmenu__item" href="#spiel">AI Quick, Draw! Game</a>
-      <a class="navmenu__item" href="#stats">Live Coding Stats</a>
-      <a class="navmenu__item" href="resume.html" target="_blank">📄 Resume / CV ↗</a>
-      <a class="navmenu__cta" href="#kontakt">Get in touch <span aria-hidden="true">→</span></a>
-    </nav>
+    <div class="navmenu__layout">
+      <nav class="navmenu__tree" aria-label="pages">
+        <span class="navmenu__dir">Explore</span>
+        <a class="navmenu__child" href="#akt4"><span class="navmenu__ln" aria-hidden="true">01</span>Software Solutions</a>
+        <a class="navmenu__child" href="#akt3"><span class="navmenu__ln" aria-hidden="true">02</span>AI Solutions</a>
+        <a class="navmenu__child" href="#techstack"><span class="navmenu__ln" aria-hidden="true">03</span>Tech Stack</a>
+        <a class="navmenu__child" href="#akt5"><span class="navmenu__ln" aria-hidden="true">04</span>App &amp; Web Development</a>
+        <a class="navmenu__child" href="#spiel"><span class="navmenu__ln" aria-hidden="true">05</span>AI Quick, Draw! Game</a>
+        <a class="navmenu__child" href="#projects"><span class="navmenu__ln" aria-hidden="true">06</span>Featured Projects</a>
+        <a class="navmenu__child" href="#stats"><span class="navmenu__ln" aria-hidden="true">07</span>Live Coding Stats</a>
+      </nav>
+
+      <aside class="navmenu__side" aria-label="Resume and links">
+        <div class="navmenu__group">
+          <span class="navmenu__dir">Resume</span>
+          <a class="navmenu__side-link" href="resume.html" target="_blank" rel="noopener">View Resume / CV <span aria-hidden="true">↗</span></a>
+          <a class="navmenu__side-link" href="./assets/dax-chauhan-resume.pdf" download="DAX CHAUHAN.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="navmenu__group">
+          <span class="navmenu__dir">Connect</span>
+          <div class="navmenu__socials">
+            <a class="navmenu__pill" href="https://github.com/DAX1208" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="navmenu__pill" href="https://www.linkedin.com/in/dax-chauhan-5923003bb/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="navmenu__pill" href="https://leetcode.com/u/dax_1208/" target="_blank" rel="noopener">LeetCode ↗</a>
+          </div>
+        </div>
+
+        <div class="navmenu__meta">
+          <a class="navmenu__email" href="mailto:dev312770@gmail.com">dev312770@gmail.com</a>
+          <span class="navmenu__loc">Nadiad, Gujarat, India</span>
+        </div>
+
+        <a class="navmenu__cta" href="#kontakt">Get in touch <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
   </div>
 
   <main>
@@ -202,26 +216,26 @@
             <div class="xp" aria-hidden="true">
               <div class="xp__stack">
                 <div class="xp__plate xp__plate--ui">
-                  <div class="xp__ui is-first" style="opacity: 0;">
+                  <div class="xp__ui is-first">
                     <span class="xp__btn"></span>
                     <span class="xp__row" style="--w:100%"></span>
                     <span class="xp__row" style="--w:78%"></span>
                     <span class="xp__row" style="--w:56%"></span>
                   </div>
-                  <div class="xp__ui xp__ui--plan" style="opacity: 0;">
+                  <div class="xp__ui xp__ui--plan">
                     <div class="xp__cal">
                       <i></i><i class="on"></i><i></i><i class="on2"></i><i></i>
                     </div>
                     <span class="xp__row" style="--w:64%"></span>
                   </div>
-                  <div class="xp__ui xp__ui--portal" style="opacity: 0;">
+                  <div class="xp__ui xp__ui--portal">
                     <div class="xp__me"><i></i><span></span></div>
                     <span class="xp__row" style="--w:88%"></span>
                     <span class="xp__row" style="--w:52%"></span>
                   </div>
                   <!-- Offener Slot: der Rohbau — gleiche Formen wie das
                      neutrale UI, aber noch unbebaut (gestrichelt) -->
-                  <div class="xp__ui xp__ui--open" style="opacity: 1;">
+                  <div class="xp__ui xp__ui--open">
                     <span class="xp__btn xp__btn--ghost"></span>
                     <span class="xp__row xp__row--ghost" style="--w:100%"></span>
                     <span class="xp__row xp__row--ghost" style="--w:78%"></span>
@@ -230,22 +244,20 @@
                 </div>
                 <div class="xp__plate xp__plate--logic">
                   <div class="xp__lg">
-                    <span class="js-rule" style="color: rgb(181, 71, 11);">If order is new <b>→ confirm</b></span>
+                    <span class="js-rule">If order is new <b>→ confirm</b></span>
                     <span>If stock is &lt; 10 <b>→ reorder</b></span>
                     <span>If payment is missing <b>→ Reminder</b></span>
                   </div>
                 </div>
                 <div class="xp__plate xp__plate--data">
                   <div class="xp__grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i
-                      class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i
-                      style="background-color: rgba(181, 71, 11, 0.5);"></i><i
+                      class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i
                       class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i
                       class="on"></i><i></i><i></i></div>
                 </div>
                 <div class="xp__plate xp__plate--if">
                   <div class="xp__ifs">
-                    <span class="xp__if js-mail" style="color: rgb(181, 71, 11);"><i
-                        style="border-color: rgb(181, 71, 11);"></i>e-mail</span>
+                    <span class="xp__if js-mail"><i></i>e-mail</span>
                     <span class="xp__if"><i></i>Checkout</span>
                     <span class="xp__if"><i></i>bank</span>
                     <span class="xp__if"><i></i>Webshop</span>
@@ -260,10 +272,10 @@
               <span class="xp__co">interfaces</span>
 
               <div class="xp__caption" aria-hidden="true">
-                <span style="opacity: 0;">planning</span>
-                <span style="opacity: 0;">Customer portal</span>
-                <span class="xp__caption-your" style="opacity: 0;">Your project.</span>
-                <span class="xp__caption-final" style="opacity: 1;">One craft. A thousand applications.</span>
+                <span>planning</span>
+                <span>Customer portal</span>
+                <span class="xp__caption-your">Your project.</span>
+                <span class="xp__caption-final">One craft. A thousand applications.</span>
               </div>
             </div>
           </div>
@@ -286,7 +298,7 @@
                   <span class="ai__mark" aria-hidden="true">›</span>
                   <span class="ai__prompt"><span class="ai__typed"></span><span class="caret caret--ai" aria-hidden="true"></span><span class="ai__ghost"></span></span>
                 </div>
-                <span class="ai__hint" aria-hidden="true"><kbd>Tab</kbd>take over</span>
+                <span class="ai__hint" aria-hidden="true"><kbd>Tab</kbd>accept</span>
               </div>
 
               <!-- Der Transformer: Tokens → Embedding → Attention → FFN → Generierung -->
@@ -295,74 +307,74 @@
                 <div class="tf__net">
                   <!-- Token-Chips, Embedding-Matrix, Vektoren & Phasen-Tags per JS -->
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.25;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.24;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.28;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.72;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.25;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.24;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.28;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.72;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.41;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.22;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.22;"></div>
                   </div>
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.45;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.3;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.45;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.3;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.37;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.51;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.31;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.34;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.31;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.34;"></div>
                   </div>
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.4;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.75;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.72;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.47;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.47;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.4;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.75;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.72;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.47;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.47;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.25;"></div>
                   </div>
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.62;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.53;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.68;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.62;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.23;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.53;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.52;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.68;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.23;"></div>
                   </div>
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.42;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.36;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.37;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.42;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.36;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.37;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.2;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.69;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.22;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.69;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.22;"></div>
                   </div>
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.79;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.72;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.37;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.55;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.44;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.79;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.44;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.72;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.37;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.55;"></div>
                   </div>
                   <div class="tf__vec">
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.45;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.71;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.76;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.27;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.76;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.71;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.76;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.27;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.26;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.76;"></div>
                   </div>
                   <div class="tf__vec">
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.55;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.71;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.51;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.61;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.68;"></div>
-                    <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.55;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.71;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.51;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.61;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.68;"></div>
+                    <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.52;"></div>
                   </div>
                   <div class="tf__vec">
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.55;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.33;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.31;"></div>
-                    <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.31;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.33;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.31;"></div>
+                    <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.31;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.5;"></div>
                     <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.69;"></div>
                   </div>
@@ -377,174 +389,174 @@
                   <div class="tf__tok"><b>AI</b><i>751</i></div>
                   <div class="tf__tok"><b>for</b><i>1867</i></div>
                   <div class="tf__tok"><b>my</b><i>3092</i></div>
-                  <div class="tf__tok tf__tok--sub"><b>Under</b><i>8104</i></div>
-                  <div class="tf__tok tf__tok--sub"><b>take</b><i>8105</i></div>
+                  <div class="tf__tok tf__tok--sub"><b>busi</b><i>8104</i></div>
+                  <div class="tf__tok tf__tok--sub"><b>ness</b><i>8105</i></div>
                   <div class="tf__tok"><b>do</b><i>1454</i></div>
                   <div class="tf__tok"><b>?</b><i>63</i></div>
                   <div class="tf__mat">
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.34;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.61;"></div>
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.34;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.61;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.33;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.54;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.54;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.12;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.21;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.16;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.48;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.24;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.24;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.14;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.41;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.36;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.56;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.49;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.19;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.41;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.49;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.19;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.41;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.49;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.6;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.39;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.44;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.13;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.48;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.29;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.13;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.29;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.18;"></div>
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.18;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.36;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.21;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.21;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.23;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.23;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.48;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.42;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.47;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.39;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.39;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.34;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.26;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.16;"></div>
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.16;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.18;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.24;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.43;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.24;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.43;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.57;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.35;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.42;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.46;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.4;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.35;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.42;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.46;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.4;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.26;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.2;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.2;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.28;"></div>
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.28;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.33;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.37;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.37;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.38;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.22;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.2;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.56;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.33;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.25;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.2;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.33;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.25;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.16;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.43;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.43;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.39;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.59;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.54;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.45;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.45;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.29;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.5;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.33;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.46;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.23;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.54;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.5;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.33;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.46;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.54;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.22;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.28;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.48;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.28;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.48;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.12;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.32;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.32;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.4;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.23;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.22;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.23;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.22;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.54;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.37;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.16;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.18;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.18;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.57;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.42;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.42;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.44;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.52;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.42;"></div>
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.52;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.52;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.42;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.53;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.56;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.26;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.26;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.22;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.19;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.16;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.14;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.19;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.19;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.16;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.14;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.19;"></div>
                     </div>
-                    <div class="r" style="background-color: rgba(181, 71, 11, 0);">
+                    <div class="r" style="background-color: rgba(37, 99, 235, 0);">
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.21;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.47;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.27;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.56;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.17;"></div>
-                      <div class="c" style="background-color: rgb(163, 120, 10); opacity: 0.25;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.47;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.27;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.56;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.17;"></div>
+                      <div class="c" style="background-color: rgb(6, 182, 212); opacity: 0.25;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.44;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.22;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.44;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.46;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.44;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.46;"></div>
                       <div class="c" style="background-color: rgb(22, 21, 19); opacity: 0.38;"></div>
-                      <div class="c" style="background-color: rgb(181, 71, 11); opacity: 0.21;"></div>
+                      <div class="c" style="background-color: rgb(37, 99, 235); opacity: 0.21;"></div>
                     </div>
                   </div>
                 </div>
                 <div class="tf__out" aria-label="AI application areas">
                   <div class="tf-card"
                     style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
-                    <span class="tf-card__fn">Automatisierung</span><span class="tf-card__meta">Recurring tasks run
+                    <span class="tf-card__fn">Automation</span><span class="tf-card__meta">Recurring tasks run
                       automatically.</span>
-                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Car <em>84%</em></span><span>Process
-                        <em>9%</em></span><span>Processes <em>4%</em></span></div>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Auto <em>84%</em></span><span>Flow
+                        <em>9%</em></span><span>Process <em>4%</em></span></div>
                   </div>
                   <div class="tf-card"
                     style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
-                    <span class="tf-card__fn">Selbstlernende Systeme</span><span class="tf-card__meta">They improve with
+                    <span class="tf-card__fn">Self-Learning Systems</span><span class="tf-card__meta">They improve with
                       every data set.</span>
-                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Even <em>78%</em></span><span>Adap
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Self <em>78%</em></span><span>Adapt
                         <em>12%</em></span><span>Learn <em>6%</em></span></div>
                   </div>
                   <div class="tf-card"
                     style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
-                    <span class="tf-card__fn">Prognosen</span><span class="tf-card__meta">Knowing today what will be
+                    <span class="tf-card__fn">Forecasting</span><span class="tf-card__meta">Knowing today what will be
                       needed tomorrow.</span>
-                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Prog
-                        <em>81%</em></span><span>Previously <em>11%</em></span><span>Trend <em>5%</em></span></div>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Fore
+                        <em>81%</em></span><span>Pred <em>11%</em></span><span>Trend <em>5%</em></span></div>
                   </div>
                   <div class="tf-card"
                     style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
-                    <span class="tf-card__fn">KI-Assistenten</span><span class="tf-card__meta">Answering questions from
+                    <span class="tf-card__fn">AI Assistants</span><span class="tf-card__meta">Answering questions from
                       customers and team members, around the clock.</span>
-                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">AI - <em>88%</em></span><span>Chat
-                        <em>7%</em></span><span>Language <em>3%</em></span></div>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">AI <em>88%</em></span><span>Chat
+                        <em>7%</em></span><span>Agent <em>3%</em></span></div>
                   </div>
                   <div class="tf-card"
                     style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px); border-color: rgba(22, 21, 19, 0.16);">
-                    <span class="tf-card__fn">Individuallösungen</span><span class="tf-card__meta">Custom machine and
+                    <span class="tf-card__fn">Custom Solutions</span><span class="tf-card__meta">Custom machine and
                       deep learning models, trained on your data.</span>
-                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Individual
-                        <em>83%</em></span><span>Measure <em>10%</em></span><span>Special <em>4%</em></span></div>
+                    <div class="tf__cands" style="opacity: 0;"><span class="is-win">Custom
+                        <em>83%</em></span><span>Model <em>10%</em></span><span>Fine <em>4%</em></span></div>
                   </div>
                 </div>
               </div>
@@ -589,26 +601,28 @@
                 </div>
               </div>
 
-              <!-- Flowing Pill Cloud (Exact Matching Badges & Icons from Screenshot) -->
+              <!-- Flowing Pill Cloud (Synced 1:1 with Resume Technical Skills) -->
               <div class="ts-pills" id="tsPills">
-                <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"
-                    loading="lazy"><span>C++</span></div>
+                <!-- Programming -->
                 <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"
                     loading="lazy"><span>Python</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"
+                    loading="lazy"><span>C++</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"
                     loading="lazy"><span>Java</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
-                    loading="lazy"><span>HTML</span></div>
-                <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"
-                    loading="lazy"><span>CSS</span></div>
-                <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
                     alt="JavaScript" loading="lazy"><span>JavaScript</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+                    alt="TypeScript" loading="lazy"><span>TypeScript</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C"
+                    loading="lazy"><span>C</span></div>
+                <!-- Web & APIs -->
                 <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
                     loading="lazy"><span>React</span></div>
@@ -619,61 +633,51 @@
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
                     alt="Express.js" loading="lazy" style="filter:invert(1);"><span>Express.js</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="FastAPI"
+                    loading="lazy"><span>FastAPI</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask"
+                    loading="lazy" style="filter:invert(1);"><span>Flask</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML/CSS"
+                    loading="lazy"><span>HTML/CSS</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🔗</span><span>REST APIs</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg" alt="Three.js"
                     loading="lazy" style="filter:invert(1);"><span>Three.js</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🎨</span><span>Framer</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">▲</span><span>Vercel</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🧵</span><span>Google Stitch</span></div>
-                <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"
-                    loading="lazy"><span>MySQL</span></div>
+                <!-- Databases -->
                 <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"
                     loading="lazy"><span>MongoDB</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"
-                    loading="lazy"><span>GraphQL</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"
+                    loading="lazy"><span>MySQL</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy"
-                    loading="lazy"><span>NumPy</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite"
+                    loading="lazy"><span>SQLite</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🗄️</span><span>SQL</span></div>
+                <!-- Data Engineering -->
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"
-                    loading="lazy"><span>Pandas</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🟧</span><span>Google Colab</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachespark/apachespark-original.svg"
+                    alt="Apache Spark (PySpark)" loading="lazy"><span>Apache Spark (PySpark)</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="Jupyter"
-                    loading="lazy"><span>Jupyter</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg"
+                    alt="Kafka" loading="lazy"><span>Kafka</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hadoop/hadoop-original.svg" alt="Hadoop"
                     loading="lazy"><span>Hadoop</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg"
-                    alt="Kafka" loading="lazy"><span>Kafka</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🗺️</span><span>MapReduce</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🦈</span><span>Wireshark</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"
+                    loading="lazy"><span>Pandas</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"
-                    loading="lazy"><span>Linux</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🐉</span><span>Kali Linux</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">👁️</span><span>Nmap</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🛡️</span><span>OpenVAS</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🎯</span><span>DVWA</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🧱</span><span>Firewall</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy"
+                    loading="lazy"><span>NumPy</span></div>
+                <!-- AI & Automation -->
                 <div class="ts-pill"><span class="ts-pill__emoji">♾️</span><span>n8n</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🔌</span><span>MCP</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🦜🔗</span><span>LangChain</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🕸️</span><span>LangGraph</span></div>
-                <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg"
-                    alt="GitHub Actions" loading="lazy"><span>GitHub Actions</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">🎭</span><span>Playwright</span></div>
-                <div class="ts-pill"><span class="ts-pill__emoji">⚡</span><span>Cursor</span></div>
-                <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"
-                    loading="lazy"><span>VS Code</span></div>
-                <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"
-                    loading="lazy"><span>Docker</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">⚡</span><span>Groq API</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🧠</span><span>LLM Integration</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🪝</span><span>Webhooks</span></div>
+                <!-- DevOps & Geospatial -->
                 <div class="ts-pill"><img class="ts-pill__icon"
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"
                     loading="lazy"><span>Git</span></div>
@@ -681,14 +685,28 @@
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
                     loading="lazy" style="filter:invert(1);"><span>GitHub</span></div>
                 <div class="ts-pill"><img class="ts-pill__icon"
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg"
-                    alt="Windows" loading="lazy"><span>Windows</span></div>
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"
+                    loading="lazy"><span>Docker</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"
+                    loading="lazy"><span>Linux</span></div>
+                <div class="ts-pill"><img class="ts-pill__icon"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman"
+                    loading="lazy"><span>Postman</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🌍</span><span>QGIS</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🗺️</span><span>Leaflet</span></div>
+                <!-- Cybersecurity -->
+                <div class="ts-pill"><span class="ts-pill__emoji">👁️</span><span>Nmap</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🦈</span><span>Wireshark</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🛡️</span><span>OpenVAS</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🎯</span><span>DVWA</span></div>
+                <div class="ts-pill"><span class="ts-pill__emoji">🔐</span><span>Secure Coding</span></div>
               </div>
 
               <!-- Footer Meta -->
               <div class="ts-footer">
                 <span class="ts-footer__pulse" aria-hidden="true"></span>
-                <span><strong>42 Technologies</strong> · Production-Ready &amp; Scalable Architecture</span>
+                <span><strong>39 Skills &amp; Technologies</strong> · Synced with Resume</span>
               </div>
             </div>
           </div>
@@ -744,12 +762,12 @@
                     </div>
 
                     <!-- Demo · Standort -->
-                    <div class="pmap" style="opacity: 0;">
+                    <div class="pmap">
                       <span class="pmap__pin"></span>
                     </div>
 
                     <!-- Finale · Homescreen -->
-                    <div class="phome" style="opacity: 1;">
+                    <div class="phome">
                       <i></i><i></i><i></i><i></i>
                       <i></i><i class="is-app"></i><i></i><i></i>
                       <i></i><i></i><i></i><i></i>
@@ -786,7 +804,7 @@
 
       <div class="game__stage draw__stage" id="drawStage">
         <div class="draw__top">
-          <div class="draw__task">Draw <strong id="drawWord">Segelboot</strong></div>
+          <div class="draw__task">Draw <strong id="drawWord">Sailboat</strong></div>
           <div class="draw__score"><strong id="drawScore">0</strong> detected</div>
         </div>
 
@@ -815,6 +833,121 @@
         <div class="draw__tools">
           <button class="draw__tool" id="drawClear" type="button">Delete</button>
           <button class="draw__tool" id="drawSkip" type="button">New word</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- FEATURED PROJECTS                                             -->
+    <!-- ============================================================= -->
+    <section id="projects" class="projects" aria-label="Featured Projects">
+      <div class="projects__inner">
+        <header class="projects__head">
+          <span class="projects__tag">SELECTED WORK</span>
+          <h2 class="projects__title">Featured Projects</h2>
+          <p class="projects__desc">
+            Real-world platforms, AI automations, and desktop systems built from the ground up.
+          </p>
+        </header>
+
+        <div class="projects__grid">
+          <article class="project-card">
+            <div class="project-card__top">
+              <span class="project-card__num">01</span>
+              <span class="project-card__date">Full-Stack · Geospatial</span>
+            </div>
+            <h3 class="project-card__title">CampusNav</h3>
+            <p class="project-card__summary">
+              Interactive campus navigation and facility directory with spatial search and routing for academic blocks, labs, and amenities — complete with REST API, authentication workflows, and a Dockerized backend.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>Leaflet</li>
+              <li>QGIS</li>
+              <li>Docker</li>
+            </ul>
+            <div class="project-card__foot">
+              <a href="https://github.com/DAX1208" target="_blank" rel="noopener" class="project-card__link">
+                View on GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__top">
+              <span class="project-card__num">02</span>
+              <span class="project-card__date">AI Automation</span>
+            </div>
+            <h3 class="project-card__title">W-Automation</h3>
+            <p class="project-card__summary">
+              Conversational automation workflow with persistent session context, webhook-based messaging, LLM-powered intent classification, fallback handling for complex queries, and routine FAQ automation.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>Python</li>
+              <li>Groq</li>
+              <li>n8n</li>
+              <li>WhatsApp Cloud API</li>
+              <li>SQLite</li>
+            </ul>
+            <div class="project-card__foot">
+              <a href="https://github.com/DAX1208" target="_blank" rel="noopener" class="project-card__link">
+                View on GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__top">
+              <span class="project-card__num">03</span>
+              <span class="project-card__date">Web App · AI</span>
+            </div>
+            <h3 class="project-card__title">Chess AI</h3>
+            <p class="project-card__summary">
+              Browser-based chess assistant with an interactive board, contextual chat, and move recommendations, backed by an Express proxy handling CORS and forwarding game states to n8n webhooks.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>n8n</li>
+            </ul>
+            <div class="project-card__foot">
+              <a href="https://github.com/DAX1208" target="_blank" rel="noopener" class="project-card__link">
+                View on GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__top">
+              <span class="project-card__num">04</span>
+              <span class="project-card__date">Cybersecurity</span>
+            </div>
+            <h3 class="project-card__title">CyberGuard – Secure Coding Review</h3>
+            <p class="project-card__summary">
+              Vulnerable and hardened login implementations built during the CodeAlpha Cybersecurity Internship to demonstrate SQL injection prevention, password hashing, and secure secret management.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>Python</li>
+              <li>Flask</li>
+              <li>SQLite</li>
+              <li>bcrypt</li>
+            </ul>
+            <div class="project-card__foot">
+              <a href="https://github.com/DAX1208" target="_blank" rel="noopener" class="project-card__link">
+                View on GitHub ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects__more">
+          <a href="https://github.com/DAX1208?tab=repositories" target="_blank" rel="noopener" class="projects__all-btn">
+            Explore all repositories on GitHub ↗
+          </a>
         </div>
       </div>
     </section>
@@ -854,6 +987,10 @@
             <div class="devstats__handles-summary" id="devstatsSummary">
               <!-- Rendered by live-stats.js -->
             </div>
+            <div class="devstats__actions">
+              <button type="button" class="devstats__btn devstats__btn--ghost" id="devstatsOpenModal">Customize Handles</button>
+              <button type="button" class="devstats__btn devstats__btn--primary" id="devstatsRefresh">↻ Refresh</button>
+            </div>
           </div>
 
           <header class="devstats__header">
@@ -866,15 +1003,15 @@
           <!-- Stat Counters (Cyan big numbers) -->
           <div class="devstats__stat-counters">
             <div class="devstats__counter-item">
-              <div class="devstats__counter-num" id="ghPublicRepos">16</div>
+              <div class="devstats__counter-num" id="ghPublicRepos">—</div>
               <div class="devstats__counter-lbl">PUBLIC REPOS</div>
             </div>
             <div class="devstats__counter-item">
-              <div class="devstats__counter-num" id="ghFollowers">1</div>
+              <div class="devstats__counter-num" id="ghFollowers">—</div>
               <div class="devstats__counter-lbl">FOLLOWERS</div>
             </div>
             <div class="devstats__counter-item">
-              <div class="devstats__counter-num" id="ghFollowing">1</div>
+              <div class="devstats__counter-num" id="ghFollowing">—</div>
               <div class="devstats__counter-lbl">FOLLOWING</div>
             </div>
           </div>
@@ -921,15 +1058,15 @@
           <!-- Stat Counters (White big numbers) -->
           <div class="devstats__stat-counters">
             <div class="devstats__counter-item">
-              <div class="devstats__counter-num" id="lcTotalSolved">40</div>
+              <div class="devstats__counter-num" id="lcTotalSolved">—</div>
               <div class="devstats__counter-lbl">PROBLEMS SOLVED</div>
             </div>
             <div class="devstats__counter-item">
-              <div class="devstats__counter-num" id="lcEasySolved">22</div>
+              <div class="devstats__counter-num" id="lcEasySolved">—</div>
               <div class="devstats__counter-lbl">EASY SOLVED</div>
             </div>
             <div class="devstats__counter-item">
-              <div class="devstats__counter-num" id="lcMedHardSolved">18</div>
+              <div class="devstats__counter-num" id="lcMedHardSolved">—</div>
               <div class="devstats__counter-lbl">MEDIUM &amp; HARD</div>
             </div>
           </div>
@@ -985,8 +1122,6 @@
         </div>
       </div>
 
-      </div>
-
       <!-- Panel 6: Contact / Write Me (Clean Editorial White Card) -->
       <article id="kontakt" class="stack__panel finale" aria-label="contact">
         <div class="finale__inner">
@@ -1006,11 +1141,7 @@
           </div>
 
           <!-- Stufe 2: das Formular (Nachricht kommt vorausgefüllt) -->
-          <form aria-label="Contact form" class="cform" hidden="" id="cform" method="POST"
-            action="https://formsubmit.co/dev312770@gmail.com" name="kontakt">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_subject" value="New Portfolio Message for Dax Chauhan">
+          <form aria-label="Contact form" class="cform" hidden="" id="cform" method="POST" name="kontakt">
             <div class="cform__grid">
               <label class="cfield"><span>name</span><input type="text" name="name" id="cname" autocomplete="name"
                   placeholder="Your name" required=""></label>
@@ -1051,7 +1182,7 @@
             <a href="https://www.linkedin.com/in/dax-chauhan-5923003bb/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://github.com/DAX1208" target="_blank" rel="noopener">GitHub</a>
             <a href="https://leetcode.com/u/dax_1208/" target="_blank" rel="noopener">LeetCode</a>
-            <a href="resume.html" target="_blank">Resume / CV ↗</a>
+            <a href="resume.html" target="_blank" rel="noopener noreferrer">Resume / CV ↗</a>
           </nav>
         </footer>
       </article>
@@ -1073,37 +1204,6 @@
   <script src="./js/qd_model.js"></script>
   <script src="./js/game.js"></script>
   <script src="./js/live-stats.js"></script>
-
-  <!-- Handle Customization Modal -->
-  <div class="devstats__modal-backdrop" id="devstatsModal">
-    <div class="devstats__modal">
-      <h3 class="devstats__modal-h">Configure Usernames</h3>
-      <p class="devstats__modal-p">Enter your handles below to fetch and display your personal coding stats in real
-        time.</p>
-      <form id="devstatsForm">
-        <div class="devstats__form-field">
-          <label for="handleGithub">GitHub Username</label>
-          <input type="text" id="handleGithub" class="devstats__input" placeholder="e.g. DAX1208">
-        </div>
-        <div class="devstats__form-field">
-          <label for="handleLeetcode">LeetCode Username</label>
-          <input type="text" id="handleLeetcode" class="devstats__input" placeholder="e.g. dax_1208">
-        </div>
-        <div class="devstats__form-field">
-          <label for="handleHackerrank">HackerRank Username</label>
-          <input type="text" id="handleHackerrank" class="devstats__input" placeholder="e.g. 24IT007">
-        </div>
-        <div class="devstats__form-field">
-          <label for="handleCodeforces">Codeforces Handle (Optional)</label>
-          <input type="text" id="handleCodeforces" class="devstats__input" placeholder="Optional handle">
-        </div>
-        <div class="devstats__modal-actions">
-          <button type="button" class="devstats__btn devstats__btn--ghost" id="devstatsCancelModal">Cancel</button>
-          <button type="submit" class="devstats__btn devstats__btn--primary">Save &amp; Update</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
 </body>
 

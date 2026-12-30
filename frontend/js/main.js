@@ -147,7 +147,7 @@
     const go = $('#langbarGo', bar);
     const close = $('#langbarClose', bar);
     let stored = null;
-    try { stored = localStorage.getItem('jj-lang'); } catch (_) {}
+    try { stored = localStorage.getItem('portfolio-lang'); } catch (_) {}
     const browserDe = /^de/i.test(navigator.language || 'de');
     const wants = LANG === 'de' ? (!browserDe && !stored) : (browserDe && stored !== 'en');
     if (!wants) return;
@@ -163,7 +163,7 @@
       if (lenis && lenis.off) lenis.off('scroll', onScroll);
       window.removeEventListener('scroll', onScroll);
     };
-    const save = (v) => { try { localStorage.setItem('jj-lang', v); } catch (_) {} };
+    const save = (v) => { try { localStorage.setItem('portfolio-lang', v); } catch (_) {} };
     if (go) go.addEventListener('click', () => save(LANG === 'de' ? 'en' : 'de'));
     if (close) close.addEventListener('click', () => {
       save(LANG); // „hier bleiben" ist auch eine Wahl — Banner nie wieder
@@ -830,10 +830,10 @@
       ? '0 10px 26px -18px rgba(22,21,19,.26)'
       : '0 30px 80px -36px rgba(22,21,19,.28)');
     tl.fromTo(editor,
-      { boxShadow: () => edBase() + ', 0 0 0 0 rgba(181,71,11,0)' },
+      { boxShadow: () => edBase() + ', 0 0 0 0 rgba(37,99,235,0)' },
       { boxShadow: () => edBase() + (edCompact()
-          ? ', 0 0 22px -6px rgba(181,71,11,.45)'
-          : ', 0 0 44px -8px rgba(181,71,11,.45)'),
+          ? ', 0 0 22px -6px rgba(37,99,235,.45)'
+          : ', 0 0 44px -8px rgba(37,99,235,.45)'),
         duration: 0.25, yoyo: true, repeat: 1 }, 'compile');
 
     // PHASE D · der Code wird zur Website: Browser mit Menüleiste + Video
@@ -1022,7 +1022,7 @@
     if (langEl) {
       $$('a[data-lang]', langEl).forEach((a) => {
         a.addEventListener('click', () => {
-          try { localStorage.setItem('jj-lang', a.dataset.lang); } catch (_) {}
+          try { localStorage.setItem('portfolio-lang', a.dataset.lang); } catch (_) {}
         });
       });
       const langVis = () => langEl.classList.toggle('is-hidden', window.scrollY > 40);

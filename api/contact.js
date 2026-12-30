@@ -8,7 +8,12 @@ const WINDOW_MS  = 15 * 60 * 1000; // 15 minutes
 const MAX_HITS   = 5;
 
 function checkRateLimit(ip) {
-  const now  = Date.now();
+  const now = Date.now();
+  if (ipHits.size > 1000) {
+    for (const [k, v] of ipHits.entries()) {
+      if (now > v.resetAt) ipHits.delete(k);
+    }
+  }
   const entry = ipHits.get(ip) || { count: 0, resetAt: now + WINDOW_MS };
   if (now > entry.resetAt) { entry.count = 0; entry.resetAt = now + WINDOW_MS; }
   entry.count += 1;
@@ -17,6 +22,12 @@ function checkRateLimit(ip) {
 }
 
 module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+
   // Only allow POST
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -29,13 +40,15 @@ module.exports = async (req, res) => {
 
   const { name, email, message } = req.body || {};
 
-  // Validate presence
-  if (!name || !email || !message) {
+  // Validate presence and types
+  if (typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string' ||
+      !name.trim() || !email.trim() || !message.trim()) {
     return res.status(400).json({ success: false, error: 'Name, email, and message are required.' });
   }
 
-  // Validate email
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim())) {
+  const rawEmail = email.trim();
+  // Validate email strictly and reject CR/LF header injection
+  if (/[\r\n]/.test(rawEmail) || !/^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+$/.test(rawEmail)) {
     return res.status(400).json({ success: false, error: 'Invalid email address.' });
   }
 
@@ -48,39 +61,53 @@ module.exports = async (req, res) => {
   const cleanEmail   = sanitize(email);
   const cleanMessage = sanitize(message);
 
-  // Send email via Resend if API key is configured
+  // Send email via Resend
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  if (RESEND_API_KEY) {
-    try {
-      const { Resend } = require('resend');
-      const resend = new Resend(RESEND_API_KEY);
-
-      await resend.emails.send({
-        from: 'Portfolio Contact <onboarding@resend.dev>',
-        to:   'dev312770@gmail.com',
-        subject: `Portfolio message from ${cleanName}`,
-        html: `
-          <h2>New Portfolio Contact</h2>
-          <p><strong>Name:</strong> ${cleanName}</p>
-          <p><strong>Email:</strong> <a href="mailto:${cleanEmail}">${cleanEmail}</a></p>
-          <p><strong>Message:</strong></p>
-          <blockquote style="border-left:3px solid #ccc;padding-left:12px;color:#333;">${cleanMessage.replace(/\n/g,'<br>')}</blockquote>
-          <hr>
-          <p style="color:#888;font-size:12px;">Sent from your portfolio at ${new Date().toISOString()}</p>
-        `
-      });
-    } catch (emailErr) {
-      console.error('[Contact] Email send failed:', emailErr.message);
-      // Don't fail the request — log it and continue
-    }
-  } else {
-    // Log to Vercel function logs if no Resend key yet
-    console.log(`[Contact] ${new Date().toISOString()} | From: ${cleanName} <${cleanEmail}> | Msg: ${cleanMessage.slice(0, 80)}...`);
+  if (!RESEND_API_KEY) {
+    console.warn(`[Contact] RESEND_API_KEY not configured | From: ${cleanName} <${cleanEmail}>`);
+    return res.status(503).json({
+      success: false,
+      error: 'Email delivery service is not configured yet.'
+    });
   }
 
-  res.json({
+  try {
+    const { Resend } = require('resend');
+    const resend = new Resend(RESEND_API_KEY);
+
+    const { error } = await resend.emails.send({
+      from: 'Portfolio Contact <onboarding@resend.dev>',
+      to:   'dev312770@gmail.com',
+      replyTo: rawEmail,
+      subject: `Portfolio message from ${cleanName}`,
+      html: `
+        <h2>New Portfolio Contact</h2>
+        <p><strong>Name:</strong> ${cleanName}</p>
+        <p><strong>Email:</strong> <a href="mailto:${cleanEmail}">${cleanEmail}</a></p>
+        <p><strong>Message:</strong></p>
+        <blockquote style="border-left:3px solid #ccc;padding-left:12px;color:#333;">${cleanMessage.replace(/\n/g,'<br>')}</blockquote>
+        <hr>
+        <p style="color:#888;font-size:12px;">Sent from your portfolio at ${new Date().toISOString()}</p>
+      `
+    });
+
+    if (error) {
+      console.error('[Contact] Resend API error:', error.message || error);
+      return res.status(502).json({
+        success: false,
+        error: 'Unable to deliver email right now. Please try Gmail or your mail app.'
+      });
+    }
+  } catch (emailErr) {
+    console.error('[Contact] Email send failed:', emailErr.message);
+    return res.status(502).json({
+      success: false,
+      error: 'Unable to deliver email right now. Please try Gmail or your mail app.'
+    });
+  }
+
+  return res.json({
     success: true,
-    message: 'Message received! Dax will get back to you soon.',
-    data: { name: cleanName, email: cleanEmail, timestamp: new Date().toISOString() }
+    message: 'Message received! Dax will get back to you soon.'
   });
 };

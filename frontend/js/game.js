@@ -1,5 +1,5 @@
 /* =============================================================
-   Justus John — Spiel gegen die KI: „Zeichnen gegen die KI"
+   AI Quick, Draw! Game (In-Browser CNN)
    Ein echtes Faltungsnetz (CNN), im Browser trainiert-geladen
    (js/qd_model.js + js/qd_infer.js), erkennt live deine Kritzelei.
    Die Seite gibt ein Wort vor, du zeichnest, das Netz raet mit,
@@ -208,7 +208,7 @@
     }
     function vnode(x, y, r, v) {
       vctx.beginPath(); vctx.arc(x, y, r, 0, 6.2832);
-      vctx.fillStyle = v > 0.05 ? 'rgba(181,71,11,' + (0.2 + v * 0.8) + ')' : 'rgba(246,244,240,1)';
+      vctx.fillStyle = v > 0.05 ? 'rgba(37,99,235,' + (0.2 + v * 0.8) + ')' : 'rgba(241,245,249,1)';
       vctx.fill();
       vctx.lineWidth = 1; vctx.strokeStyle = 'rgba(22,21,19,0.28)'; vctx.stroke();
     }
